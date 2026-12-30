@@ -124,19 +124,23 @@ window.HCS_CONFIG = {
   },
 
   // --------------------------------------------------------------------------
-  // 5. EXTERNAL FORM & DONATION LINKS (Optional — leave blank for built-in flows)
+  // 5. EXTERNAL FORM & DONATION LINKS
   // --------------------------------------------------------------------------
   links: {
     /**
      * Add your online giving URL (e.g., PayPal, Tithe.ly, Givebutter, Stripe).
-     * If left blank, the "Give Online" button smoothly reveals mail-in / phone
-     * giving details so donors always have a working next step.
+     * If left blank, the "Give Financially" button smoothly reveals mail-in /
+     * phone giving details so donors always have a working next step.
      */
     donateUrl: "",
     /**
-     * Optional webhook / Formspree / Google Apps Script endpoint URLs to receive
-     * form submissions directly. When blank, forms still validate and confirm
-     * nicely (and save locally for preview/testing).
+     * Paste your deployed Google Apps Script Web App URL here (ends in /exec)
+     * from google-apps-script/Code.gs. One single URL automatically routes all
+     * 3 forms to their own Google Sheet and generates a branded PDF in Drive!
+     */
+    googleAppsScriptUrl: "",
+    /**
+     * Optional per-form endpoint overrides (falls back to googleAppsScriptUrl).
      */
     reminderFormEndpoint: "",
     volunteerFormEndpoint: "",
