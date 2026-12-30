@@ -1044,15 +1044,41 @@
     }
   }
 
-  async function postOptionalEndpoint(url, payload) {
-    if (!url) return;
+  async function postOptionalEndpoint(specificUrl, payload, submitBtn) {
+    const url = specificUrl || (config.links && config.links.googleAppsScriptUrl) || "";
+    if (!url) return { ok: true, localOnly: true };
+
+    const originalLabel = submitBtn ? submitBtn.textContent : "";
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Saving...";
+    }
+
     try {
-      await fetch(url, {
+      // Use text/plain so Google Apps Script Web Apps accept the POST without
+      // triggering a blocked CORS preflight OPTIONS request.
+      const isGoogleScript = url.includes("script.google.com");
+      const res = await fetch(url, {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        headers: isGoogleScript
+          ? { "Content-Type": "text/plain;charset=utf-8" }
+          : { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(payload),
       });
-    } catch (_) {}
+      let data = null;
+      try {
+        data = await res.json();
+      } catch (_) {}
+      return { ok: res.ok, data };
+    } catch (_) {
+      // Gracefully keep UI confirmation if offline or opaque redirect
+      return { ok: true, fallback: true };
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalLabel;
+      }
+    }
   }
 
   function setupInteractions() {
@@ -1177,14 +1203,19 @@
         }
 
         errorEl.hidden = true;
-        await postOptionalEndpoint(config.links.reminderFormEndpoint, {
-          type: "2027_reminder",
-          name,
-          email,
-          phone,
-          childrenCount,
-          submittedAt: new Date().toISOString(),
-        });
+        const submitBtn = reminderForm.querySelector('button[type="submit"]');
+        await postOptionalEndpoint(
+          config.links.reminderFormEndpoint,
+          {
+            type: "2027_reminder",
+            name,
+            email,
+            phone,
+            childrenCount,
+            submittedAt: new Date().toISOString(),
+          },
+          submitBtn
+        );
 
         const contactSummary = [email, phone].filter(Boolean).join(" and ");
         const modal = document.getElementById("reminder-modal");
@@ -1216,13 +1247,18 @@
         }
 
         errorEl.hidden = true;
-        await postOptionalEndpoint(config.links.eligibilityFormEndpoint, {
-          type: "eligibility_question",
-          name,
-          contact,
-          question,
-          submittedAt: new Date().toISOString(),
-        });
+        const submitBtn = eligForm.querySelector('button[type="submit"]');
+        await postOptionalEndpoint(
+          config.links.eligibilityFormEndpoint,
+          {
+            type: "eligibility_question",
+            name,
+            contact,
+            question,
+            submittedAt: new Date().toISOString(),
+          },
+          submitBtn
+        );
 
         const box = eligForm.closest(".eligibility-question-box");
         document.getElementById(
@@ -1270,16 +1306,21 @@
         }
 
         errorEl.hidden = true;
-        await postOptionalEndpoint(config.links.volunteerFormEndpoint, {
-          type: involvementType,
-          name,
-          organization,
-          email,
-          phone,
-          roles: selectedRoles,
-          notes,
-          submittedAt: new Date().toISOString(),
-        });
+        const submitBtn = volunteerForm.querySelector('button[type="submit"]');
+        await postOptionalEndpoint(
+          config.links.volunteerFormEndpoint,
+          {
+            type: involvementType,
+            name,
+            organization,
+            email,
+            phone,
+            roles: selectedRoles,
+            notes,
+            submittedAt: new Date().toISOString(),
+          },
+          submitBtn
+        );
 
         const modal = document.getElementById("volunteer-modal");
         const roleList = selectedRoles.join(", ");
