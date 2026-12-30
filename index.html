@@ -88,14 +88,20 @@
               type="button"
               class="mobile-menu-btn"
               id="mobile-menu-btn"
-              aria-label="Open navigation menu"
+              aria-label="Toggle navigation menu (press and hold for quick actions)"
               aria-expanded="false"
               aria-controls="mobile-menu-overlay"
             >
-              <span class="hamburger-lines" aria-hidden="true">
-                <span></span>
-                <span></span>
-                <span></span>
+              <span class="menu-ripple-clip" aria-hidden="true"></span>
+              <svg class="menu-progress-ring" viewBox="0 0 50 50" aria-hidden="true">
+                <rect class="menu-ring-track" x="2" y="2" width="46" height="46" rx="13" ry="13"></rect>
+                <rect class="menu-ring-scroll" id="menu-scroll-ring" x="2" y="2" width="46" height="46" rx="13" ry="13"></rect>
+                <rect class="menu-ring-hold" id="menu-hold-ring" x="2" y="2" width="46" height="46" rx="13" ry="13"></rect>
+              </svg>
+              <span class="menu-bars" aria-hidden="true">
+                <span class="menu-bar bar-1"></span>
+                <span class="menu-bar bar-2"></span>
+                <span class="menu-bar bar-3"></span>
               </span>
             </button>
           </div>
@@ -103,45 +109,49 @@
       </header>
     </div>
 
-    <!-- Full-Screen Warm Parchment Mobile Menu Overlay -->
-    <div
+    <!-- Circular Ink Reveal Full-Screen Warm Parchment Mobile Menu -->
+    <nav
       class="mobile-menu-overlay"
       id="mobile-menu-overlay"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Navigation menu"
+      aria-label="Mobile Navigation"
       aria-hidden="true"
-      hidden
     >
-      <div class="mobile-menu-inner">
+      <div class="mobile-menu-body">
         <div class="mobile-menu-emblem" aria-hidden="true">
           <img
             src="./assets/logo.png"
             alt=""
             class="js-brand-logo"
-            width="84"
-            height="84"
+            width="78"
+            height="78"
           />
         </div>
 
-        <nav class="mobile-nav-list" aria-label="Mobile navigation">
-          <a href="#mission" class="mobile-nav-link">Mission</a>
-          <a href="#for-families" class="mobile-nav-link">For Families</a>
-          <a href="#eligibility" class="mobile-nav-link">Eligibility</a>
-          <a href="#community" class="mobile-nav-link">Community</a>
-          <a href="#get-involved" class="mobile-nav-link">Get Involved</a>
-          <a href="#contact" class="mobile-nav-link">Contact Us</a>
-        </nav>
-
-        <div class="mobile-menu-divider" aria-hidden="true">
-          <span></span>
-          <svg viewBox="0 0 24 24">
-            <path
-              fill="currentColor"
-              d="M12 2.5l2.75 5.58 6.16.9-4.46 4.35 1.05 6.14L12 16.57 6.5 19.47l1.05-6.14L3.09 8.98l6.16-.9L12 2.5z"
-            />
-          </svg>
-          <span></span>
+        <div class="mobile-nav-list">
+          <a href="#mission" class="mobile-nav-link" data-section="mission">
+            <span>Mission</span>
+            <span class="nav-active-tag">Viewing</span>
+          </a>
+          <a href="#for-families" class="mobile-nav-link" data-section="for-families">
+            <span>For Families</span>
+            <span class="nav-active-tag">Viewing</span>
+          </a>
+          <a href="#eligibility" class="mobile-nav-link" data-section="eligibility">
+            <span>Eligibility</span>
+            <span class="nav-active-tag">Viewing</span>
+          </a>
+          <a href="#community" class="mobile-nav-link" data-section="community">
+            <span>Community</span>
+            <span class="nav-active-tag">Viewing</span>
+          </a>
+          <a href="#get-involved" class="mobile-nav-link" data-section="get-involved">
+            <span>Get Involved</span>
+            <span class="nav-active-tag">Viewing</span>
+          </a>
+          <a href="#contact" class="mobile-nav-link" data-section="contact">
+            <span>Contact Us</span>
+            <span class="nav-active-tag">Viewing</span>
+          </a>
         </div>
 
         <div class="mobile-menu-actions">
@@ -169,12 +179,81 @@
             </button>
           </div>
         </div>
+      </div>
 
+      <div class="mobile-menu-footer">
+        <div class="mobile-menu-badge">
+          <span class="badge-star-dot" aria-hidden="true"></span>
+          Boone County, Indiana &bull; Children Ages 0–15
+        </div>
         <p class="mobile-menu-contact">
           Questions? Call Kim Brown at
           <a href="tel:7654821709">765-482-1709</a>
         </p>
+        <div class="mobile-hold-hint">
+          Tip: Press &amp; hold the menu button anytime for Quick Actions
+        </div>
       </div>
+    </nav>
+
+    <!-- Press & Hold Quick Actions Popover -->
+    <div class="quick-actions-backdrop" id="quick-actions-backdrop" aria-hidden="true"></div>
+    <div
+      class="quick-actions-menu"
+      id="quick-actions-menu"
+      role="menu"
+      aria-label="Quick Actions"
+      aria-hidden="true"
+    >
+      <div class="qa-header">
+        <span class="qa-title">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+          Quick Actions
+        </span>
+        <button type="button" class="qa-close" id="qa-close-btn" aria-label="Close quick actions">&times;</button>
+      </div>
+      <button type="button" class="qa-btn js-open-reminder" role="menuitem">
+        <span class="qa-btn-left">
+          <span class="qa-icon qa-icon-burgundy" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          </span>
+          <span class="js-app-status-label">Application re-opens in 2027</span>
+        </span>
+      </button>
+      <button type="button" class="qa-btn" data-open-modal="donate-modal" role="menuitem">
+        <span class="qa-btn-left">
+          <span class="qa-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+          </span>
+          <span>Donate &amp; Gift Guide</span>
+        </span>
+      </button>
+      <button type="button" class="qa-btn" data-open-modal="volunteer-modal" data-volunteer-mode="volunteer" role="menuitem">
+        <span class="qa-btn-left">
+          <span class="qa-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 7a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg>
+          </span>
+          <span>Volunteer or Partner</span>
+        </span>
+      </button>
+      <button type="button" class="qa-btn" data-open-modal="eligibility-modal" role="menuitem">
+        <span class="qa-btn-left">
+          <span class="qa-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></svg>
+          </span>
+          <span>Eligibility &amp; FAQ</span>
+        </span>
+      </button>
+      <a href="tel:7654821709" class="qa-btn" role="menuitem" id="qa-call-btn">
+        <span class="qa-btn-left">
+          <span class="qa-icon qa-icon-gold" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </span>
+          <span>Call Kim Brown (765-482-1709)</span>
+        </span>
+      </a>
     </div>
 
     <main id="main-content">
