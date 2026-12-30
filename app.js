@@ -522,50 +522,254 @@
   }
 
   // ==========================================================================
-  // 6. FULL-SCREEN WARM PARCHMENT MOBILE MENU (WITH ANIMATED MORPH BUTTON)
+  // 6. MOBILE MENU: CIRCULAR INK REVEAL, LONG-PRESS QUICK ACTIONS,
+  //    SCROLL-PROGRESS RING, SCROLLSPY & HAPTICS (ELM_Automations style)
   // ==========================================================================
   function setupMobileMenu() {
     const menuBtn = document.getElementById("mobile-menu-btn");
     const overlay = document.getElementById("mobile-menu-overlay");
+    const menuScrollRing = document.getElementById("menu-scroll-ring");
+    const menuHoldRing = document.getElementById("menu-hold-ring");
+    const qaBackdrop = document.getElementById("quick-actions-backdrop");
+    const qaMenu = document.getElementById("quick-actions-menu");
+    const qaCloseBtn = document.getElementById("qa-close-btn");
+
     if (!menuBtn || !overlay) return;
 
+    let ringLen = 162;
+
+    function triggerHaptic(pattern) {
+      if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+        try {
+          navigator.vibrate(pattern);
+        } catch (_) {}
+      }
+    }
+
+    function updateInkOrigin() {
+      const rect = menuBtn.getBoundingClientRect();
+      const cx = Math.round(rect.left + rect.width / 2);
+      const cy = Math.round(rect.top + rect.height / 2);
+      overlay.style.setProperty("--ink-x", `${cx}px`);
+      overlay.style.setProperty("--ink-y", `${cy}px`);
+    }
+
+    function closeQuickActions() {
+      if (qaMenu) {
+        qaMenu.classList.remove("open");
+        qaMenu.setAttribute("aria-hidden", "true");
+      }
+      if (qaBackdrop) {
+        qaBackdrop.classList.remove("open");
+        qaBackdrop.setAttribute("aria-hidden", "true");
+      }
+    }
+
+    function openQuickActions() {
+      closeMenu();
+      if (qaBackdrop) {
+        qaBackdrop.classList.add("open");
+        qaBackdrop.setAttribute("aria-hidden", "false");
+      }
+      if (qaMenu) {
+        qaMenu.classList.add("open");
+        qaMenu.setAttribute("aria-hidden", "false");
+      }
+    }
+
+    const spySectionIds = [
+      "mission",
+      "for-families",
+      "eligibility",
+      "community",
+      "get-involved",
+      "contact",
+    ];
+
+    function updateMobileScrollSpy() {
+      const scrollPos = window.scrollY;
+      const nearBottom =
+        window.innerHeight + scrollPos >= document.documentElement.scrollHeight - 40;
+      let currentId = nearBottom ? "contact" : "";
+
+      if (!currentId) {
+        const threshold = scrollPos + 180;
+        let bestTop = -Infinity;
+        spySectionIds.forEach((id) => {
+          const sec = document.getElementById(id);
+          if (sec && sec.offsetTop <= threshold && sec.offsetTop >= bestTop) {
+            bestTop = sec.offsetTop;
+            currentId = id;
+          }
+        });
+      }
+
+      overlay.querySelectorAll(".mobile-nav-link").forEach((link) => {
+        const secId = link.getAttribute("data-section");
+        link.classList.toggle("is-active", Boolean(currentId) && secId === currentId);
+      });
+    }
+
+    function updateScrollRing() {
+      if (!menuScrollRing) return;
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docH > 0 ? Math.min(1, Math.max(0, window.scrollY / docH)) : 0;
+      menuScrollRing.style.strokeDashoffset = String(ringLen * (1 - progress));
+    }
+
+    function spawnMenuRipple(e) {
+      const clip = menuBtn.querySelector(".menu-ripple-clip");
+      if (!clip) return;
+      const rect = menuBtn.getBoundingClientRect();
+      const x =
+        e && typeof e.clientX === "number" ? e.clientX - rect.left : rect.width / 2;
+      const y =
+        e && typeof e.clientY === "number" ? e.clientY - rect.top : rect.height / 2;
+      const ripple = document.createElement("span");
+      ripple.className = "menu-ripple";
+      ripple.style.left = `${x}px`;
+      ripple.style.top = `${y}px`;
+      clip.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 560);
+    }
+
     function isOpen() {
-      return overlay.classList.contains("is-open");
+      return overlay.classList.contains("open");
     }
 
     function openMenu() {
-      overlay.hidden = false;
-      requestAnimationFrame(() => {
-        overlay.classList.add("is-open");
-      });
+      closeQuickActions();
+      updateInkOrigin();
+      updateMobileScrollSpy();
+      overlay.classList.add("open");
       overlay.setAttribute("aria-hidden", "false");
       menuBtn.classList.add("is-open");
       menuBtn.setAttribute("aria-expanded", "true");
       menuBtn.setAttribute("aria-label", "Close navigation menu");
-      document.body.classList.add("modal-open");
+      document.body.classList.add("mobile-menu-open");
     }
 
     function closeMenu(options = { restoreFocus: false }) {
-      if (!isOpen() && overlay.hidden) return;
-      overlay.classList.remove("is-open");
+      updateInkOrigin();
+      overlay.classList.remove("open");
       overlay.setAttribute("aria-hidden", "true");
       menuBtn.classList.remove("is-open");
       menuBtn.setAttribute("aria-expanded", "false");
-      menuBtn.setAttribute("aria-label", "Open navigation menu");
-      document.body.classList.remove("modal-open");
-
-      setTimeout(() => {
-        if (!overlay.classList.contains("is-open")) {
-          overlay.hidden = true;
-        }
-      }, 290);
-
+      menuBtn.setAttribute(
+        "aria-label",
+        "Toggle navigation menu (press and hold for quick actions)"
+      );
+      document.body.classList.remove("mobile-menu-open");
       if (options.restoreFocus) {
         menuBtn.focus();
       }
     }
 
-    menuBtn.addEventListener("click", () => {
+    // Measure SVG ring perimeter cleanly
+    if (menuScrollRing && typeof menuScrollRing.getTotalLength === "function") {
+      try {
+        const measured = menuScrollRing.getTotalLength();
+        if (measured > 0) {
+          ringLen = measured;
+          menuBtn.style.setProperty("--ring-len", String(ringLen));
+        }
+      } catch (_) {}
+    }
+
+    let scrollTicking = false;
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (scrollTicking) return;
+        scrollTicking = true;
+        window.requestAnimationFrame(() => {
+          updateScrollRing();
+          updateMobileScrollSpy();
+          scrollTicking = false;
+        });
+      },
+      { passive: true }
+    );
+    updateScrollRing();
+    updateMobileScrollSpy();
+
+    // Tap vs. Long-Press (~420ms) gesture handler on menuBtn
+    let holdTimer = null;
+    let holdTriggered = false;
+    let startX = 0;
+    let startY = 0;
+
+    function cancelHold() {
+      if (holdTimer) {
+        clearTimeout(holdTimer);
+        holdTimer = null;
+      }
+      menuBtn.classList.remove("is-holding");
+      menuBtn.classList.remove("is-pressed");
+    }
+
+    menuBtn.addEventListener("pointerdown", (e) => {
+      if (e.button && e.button !== 0) return;
+      holdTriggered = false;
+      startX = e.clientX;
+      startY = e.clientY;
+      menuBtn.classList.add("is-pressed");
+      spawnMenuRipple(e);
+      triggerHaptic(10);
+
+      if (!isOpen()) {
+        menuBtn.classList.remove("is-holding");
+        if (menuHoldRing) void menuHoldRing.getBoundingClientRect();
+        menuBtn.classList.add("is-holding");
+        holdTimer = setTimeout(() => {
+          holdTimer = null;
+          holdTriggered = true;
+          menuBtn.classList.remove("is-holding");
+          menuBtn.classList.remove("is-pressed");
+          triggerHaptic([18, 28, 18]);
+          openQuickActions();
+        }, 420);
+      }
+    });
+
+    menuBtn.addEventListener("pointermove", (e) => {
+      if (!holdTimer) return;
+      if (Math.hypot(e.clientX - startX, e.clientY - startY) > 14) {
+        cancelHold();
+      }
+    });
+
+    menuBtn.addEventListener("pointerup", () => {
+      cancelHold();
+      if (holdTriggered) {
+        setTimeout(() => {
+          holdTriggered = false;
+        }, 120);
+      }
+    });
+
+    menuBtn.addEventListener("pointercancel", () => {
+      cancelHold();
+      if (holdTriggered) {
+        setTimeout(() => {
+          holdTriggered = false;
+        }, 120);
+      }
+    });
+
+    menuBtn.addEventListener("pointerleave", cancelHold);
+    menuBtn.addEventListener("contextmenu", (e) => e.preventDefault());
+
+    menuBtn.addEventListener("click", (e) => {
+      if (holdTriggered) {
+        holdTriggered = false;
+        e.preventDefault();
+        return;
+      }
+      if (qaMenu && qaMenu.classList.contains("open")) {
+        closeQuickActions();
+        return;
+      }
       if (isOpen()) {
         closeMenu();
       } else {
@@ -573,37 +777,74 @@
       }
     });
 
-    // Close menu when navigating to any section or launching a modal
+    // Close overlay on link or CTA click
     overlay.querySelectorAll(".mobile-nav-link").forEach((link) => {
-      link.addEventListener("click", () => closeMenu());
+      link.addEventListener("click", () => {
+        triggerHaptic(8);
+        closeMenu();
+      });
     });
 
     overlay.querySelectorAll("[data-open-modal], .js-open-reminder").forEach((btn) => {
       btn.addEventListener("click", () => closeMenu());
     });
 
-    // Also close menu if user clicks the navbar Donate pill while menu is open
+    // Quick Actions interactions
+    if (qaBackdrop) qaBackdrop.addEventListener("click", closeQuickActions);
+    if (qaCloseBtn) qaCloseBtn.addEventListener("click", closeQuickActions);
+    if (qaMenu) {
+      qaMenu.querySelectorAll(".qa-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          triggerHaptic(8);
+          closeQuickActions();
+        });
+      });
+    }
+
+    // Close menu/quick actions when clicking brand link or navbar Donate pill
+    const brandLink = document.querySelector(".brand-link");
+    if (brandLink) {
+      brandLink.addEventListener("click", () => {
+        if (isOpen()) closeMenu();
+        closeQuickActions();
+      });
+    }
+
     const navDonateBtn = document.querySelector(".btn-nav-donate");
     if (navDonateBtn) {
       navDonateBtn.addEventListener("click", () => {
         if (isOpen()) closeMenu();
+        closeQuickActions();
       });
     }
 
-    // Close on Escape key
+    // Escape closes Quick Actions or Mobile Menu
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && isOpen()) {
-        e.preventDefault();
-        closeMenu({ restoreFocus: true });
+      if (e.key === "Escape") {
+        if (qaMenu && qaMenu.classList.contains("open")) {
+          e.preventDefault();
+          closeQuickActions();
+          menuBtn.focus();
+        } else if (isOpen()) {
+          e.preventDefault();
+          closeMenu({ restoreFocus: true });
+        }
       }
     });
 
-    // Close automatically if resized back up to desktop breakpoint
-    window.addEventListener("resize", () => {
-      if (window.innerWidth > 1060 && isOpen()) {
-        closeMenu();
+    // Auto-close when resizing up to desktop
+    if (window.matchMedia) {
+      const desktopMq = window.matchMedia("(min-width: 1061px)");
+      const handleDesktopResize = (ev) => {
+        if (ev.matches) {
+          closeMenu();
+          closeQuickActions();
+        }
+      };
+      if (desktopMq.addEventListener) {
+        desktopMq.addEventListener("change", handleDesktopResize);
       }
-    });
+    }
   }
 
   // ==========================================================================
