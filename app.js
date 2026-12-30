@@ -1,0 +1,999 @@
+/**
+ * ============================================================================
+ * HOPE'S CHRISTMAS SHOP — INTERACTIVE APPLICATION SCRIPT
+ * ============================================================================
+ * Hydrates dynamic content from window.HCS_CONFIG and powers:
+ * - Sticky nav shadow + scrollspy active link highlighting
+ * - Accessible mobile navigation drawer
+ * - Scroll-reveal animations & count-up impact stats
+ * - Interactive Gift Guide tabs (both inline collapsible and Donate modal)
+ * - Accessible modal system with focus trapping, Escape close & focus return
+ * - Eligibility FAQ accordion + question submission
+ * - 2027 Application Reminder signup & Volunteer/Partner interest form
+ */
+
+(function () {
+  "use strict";
+
+  const config = window.HCS_CONFIG;
+  if (!config) return;
+
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  // Helper: build Google Maps search URL
+  function mapsUrl(query) {
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+      query
+    )}`;
+  }
+
+  // Helper: escape HTML safely
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  // ==========================================================================
+  // 1. HYDRATE SITE FROM HCS_CONFIG (Easy Annual Config)
+  // ==========================================================================
+  function hydrateFromConfig() {
+    // Announcement & logos
+    const announcementEl = document.getElementById("announcement-text");
+    if (announcementEl && config.branding.announcementText) {
+      announcementEl.textContent = config.branding.announcementText;
+    }
+
+    document.querySelectorAll(".js-brand-logo").forEach((img) => {
+      if (config.branding.logoSrc) img.src = config.branding.logoSrc;
+      if (img.classList.contains("hero-logo-img") && config.branding.logoAlt) {
+        img.alt = config.branding.logoAlt;
+      }
+    });
+
+    // Application status buttons (Hero + Mobile drawer)
+    const appLabel = config.program.applicationsOpen
+      ? config.program.openButtonLabel
+      : config.program.closedButtonLabel;
+
+    document.querySelectorAll(".js-app-status-label").forEach((el) => {
+      el.textContent = appLabel;
+    });
+
+    const heroAppBtn = document.getElementById("hero-application-btn");
+    if (heroAppBtn && config.program.applicationsOpen) {
+      heroAppBtn.classList.remove("btn-burgundy");
+      heroAppBtn.classList.add("btn-primary");
+    }
+
+    // Program Details Card (Year, Dates, Location Notice)
+    const yearTag = document.getElementById("program-year-tag");
+    const cardTitle = document.getElementById("program-card-title");
+    if (yearTag) yearTag.textContent = `${config.program.year} Season`;
+    if (cardTitle) {
+      cardTitle.textContent = `${config.program.year} Christmas Assistance Program — Dates and Times`;
+    }
+
+    const scheduleList = document.getElementById("schedule-list");
+    if (scheduleList && config.program.dates) {
+      const { applications, giftSelection, pickup } = config.program.dates;
+      const statusBadgeHtml = applications.isClosed
+        ? `<button type="button" class="status-pill-closed js-open-reminder" title="Sign up for a ${config.program.nextOpenYear} application reminder">${escapeHtml(
+            applications.statusBadge
+          )}</button>`
+        : `<span class="status-pill-open">${escapeHtml(
+            applications.statusBadge || "Open Now"
+          )}</span>`;
+
+      scheduleList.innerHTML = `
+        <li class="schedule-item">
+          <div class="schedule-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="4" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2" />
+              <path d="M16 2v4M8 2v4M3 10h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="schedule-content">
+            <div class="schedule-row-top">
+              <span class="schedule-label">${escapeHtml(applications.label)}</span>
+              ${statusBadgeHtml}
+            </div>
+            <p class="schedule-date">${escapeHtml(applications.value)}</p>
+          </div>
+        </li>
+        <li class="schedule-item">
+          <div class="schedule-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="4" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2" />
+              <path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div class="schedule-content">
+            <span class="schedule-label">${escapeHtml(giftSelection.label)}</span>
+            <p class="schedule-date">${escapeHtml(giftSelection.value)}${
+        giftSelection.note ? `, ${escapeHtml(giftSelection.note.toLowerCase())}` : ""
+      }</p>
+          </div>
+        </li>
+        <li class="schedule-item">
+          <div class="schedule-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="4" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2" />
+              <path d="M16 2v4M8 2v4M3 10h18M12 14v4M10 16h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="schedule-content">
+            <span class="schedule-label">${escapeHtml(pickup.label)}</span>
+            <p class="schedule-date">${escapeHtml(pickup.value)}${
+        pickup.note ? `, ${escapeHtml(pickup.note.toLowerCase())}` : ""
+      }</p>
+          </div>
+        </li>
+      `;
+    }
+
+    // Location Notice Toggle
+    const locationBox = document.getElementById("location-callout");
+    if (locationBox && config.program.locationNotice) {
+      const notice = config.program.locationNotice;
+      if (!notice.enabled) {
+        locationBox.hidden = true;
+      } else {
+        locationBox.hidden = false;
+        const eyebrowEl = document.getElementById("location-eyebrow");
+        const reasonEl = document.getElementById("location-reason");
+        const venueEl = document.getElementById("location-venue");
+        const addrEl = document.getElementById("location-address");
+        const dirLink = document.getElementById("location-directions-link");
+
+        if (eyebrowEl) eyebrowEl.textContent = notice.eyebrow;
+        if (reasonEl) reasonEl.textContent = notice.reason;
+        if (venueEl) venueEl.textContent = notice.venueName;
+        if (addrEl) addrEl.textContent = notice.addressLine;
+        if (dirLink) dirLink.href = mapsUrl(notice.mapsQuery || notice.addressLine);
+      }
+    }
+
+    // Contact Details (Footer + Modals)
+    const directorEl = document.getElementById("contact-director");
+    const phoneEl = document.getElementById("contact-phone");
+    const addrEl = document.getElementById("contact-address");
+    const copyrightEl = document.getElementById("footer-copyright");
+
+    if (directorEl) directorEl.textContent = config.contact.directorName;
+    if (phoneEl) {
+      phoneEl.textContent = config.contact.phoneDisplay;
+      phoneEl.href = config.contact.phoneHref;
+    }
+    if (addrEl) {
+      addrEl.textContent = config.contact.adminAddress;
+      addrEl.href = mapsUrl(config.contact.adminMapsQuery || config.contact.adminAddress);
+    }
+    if (copyrightEl) {
+      copyrightEl.innerHTML = `&copy; ${config.program.year} ${escapeHtml(
+        config.branding.name
+      )} &middot; ${escapeHtml(config.branding.serviceArea)}. All rights reserved.`;
+    }
+
+    document.querySelectorAll(".js-check-payable").forEach((el) => {
+      el.textContent = config.contact.checkPayableTo;
+    });
+    document.querySelectorAll(".js-admin-address-inline").forEach((el) => {
+      el.textContent = config.contact.adminAddress;
+    });
+
+    // Render Impact Stats
+    renderImpactStats();
+
+    // Render Gift Guide mounts (inline collapsible + Donate modal)
+    document.querySelectorAll(".gift-guide-mount").forEach((mount) => {
+      const scope = mount.dataset.giftGuide || "default";
+      renderGiftGuide(mount, scope);
+    });
+
+    // Render Eligibility FAQs
+    renderEligibilityFaqs();
+  }
+
+  // ==========================================================================
+  // 2. COMMUNITY IMPACT STATS & COUNT-UP ANIMATION
+  // ==========================================================================
+  function renderImpactStats() {
+    const grid = document.getElementById("impact-stats-grid");
+    if (!grid || !Array.isArray(config.impactStats)) return;
+
+    grid.innerHTML = config.impactStats
+      .map(
+        (stat, idx) => `
+        <article class="stat-card reveal ${
+          idx === 1 ? "reveal-delay-1" : idx >= 2 ? "reveal-delay-2" : ""
+        }">
+          <p
+            class="stat-number js-count-up"
+            data-target="${Number(stat.value) || 0}"
+            data-suffix="${escapeHtml(stat.suffix || "")}"
+          >
+            ${Number(stat.value || 0).toLocaleString()}${escapeHtml(stat.suffix || "")}
+          </p>
+          <h3 class="stat-label">${escapeHtml(stat.label)}</h3>
+          ${
+            stat.detail
+              ? `<p class="stat-detail">${escapeHtml(stat.detail)}</p>`
+              : ""
+          }
+        </article>
+      `
+      )
+      .join("");
+  }
+
+  function animateCounter(el) {
+    if (el.dataset.animated === "true") return;
+    el.dataset.animated = "true";
+
+    const target = parseInt(el.dataset.target || "0", 10);
+    const suffix = el.dataset.suffix || "";
+
+    if (prefersReducedMotion || target <= 0) {
+      el.textContent = `${target.toLocaleString()}${suffix}`;
+      return;
+    }
+
+    const duration = 1250;
+    const startTime = performance.now();
+
+    function step(now) {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      // Ease out cubic
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = Math.round(target * eased);
+      el.textContent = `${current.toLocaleString()}${suffix}`;
+
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      } else {
+        el.textContent = `${target.toLocaleString()}${suffix}`;
+      }
+    }
+
+    requestAnimationFrame(step);
+  }
+
+  // ==========================================================================
+  // 3. INTERACTIVE GIFT GUIDE TABS (AGES 0–2, 3–5, 6–8, 9–11, 12–15)
+  // ==========================================================================
+  function renderGiftGuide(container, scope) {
+    const groups = config.giftGuide || [];
+    if (!groups.length) return;
+
+    const tabsHtml = groups
+      .map(
+        (group, idx) => `
+        <button
+          type="button"
+          class="gift-tab-btn"
+          role="tab"
+          id="gift-tab-${scope}-${group.id}"
+          aria-selected="${idx === 0 ? "true" : "false"}"
+          aria-controls="gift-panel-${scope}-${group.id}"
+          tabindex="${idx === 0 ? "0" : "-1"}"
+          data-group-id="${escapeHtml(group.id)}"
+        >
+          ${escapeHtml(group.label)}
+        </button>
+      `
+      )
+      .join("");
+
+    const panelsHtml = groups
+      .map(
+        (group, idx) => `
+        <div
+          class="gift-tab-panel"
+          role="tabpanel"
+          id="gift-panel-${scope}-${group.id}"
+          aria-labelledby="gift-tab-${scope}-${group.id}"
+          ${idx === 0 ? "" : "hidden"}
+        >
+          <p class="gift-panel-tagline">${escapeHtml(group.tagline)}</p>
+          ${
+            group.highlight
+              ? `<div class="gift-high-need-banner">
+                  <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="currentColor" d="M12 2l2.6 5.26 5.8.84-4.2 4.1.99 5.78L12 15.25l-5.19 2.73.99-5.78-4.2-4.1 5.8-.84L12 2z"/>
+                  </svg>
+                  <span>${escapeHtml(group.highlight)}</span>
+                </div>`
+              : ""
+          }
+          <ul class="gift-ideas-grid">
+            ${group.items
+              .map(
+                (item) => `
+              <li class="gift-idea-item">
+                <span class="gift-idea-cat">${escapeHtml(item.category)}</span>
+                <span class="gift-idea-name">${escapeHtml(item.title)}</span>
+              </li>
+            `
+              )
+              .join("")}
+          </ul>
+        </div>
+      `
+      )
+      .join("");
+
+    container.innerHTML = `
+      <div class="gift-tabs-list" role="tablist" aria-label="Gift ideas by age group">
+        ${tabsHtml}
+      </div>
+      <div class="gift-panels-wrap">
+        ${panelsHtml}
+      </div>
+    `;
+
+    const tabs = Array.from(container.querySelectorAll('[role="tab"]'));
+    const panels = Array.from(container.querySelectorAll('[role="tabpanel"]'));
+
+    function activateTab(tab) {
+      tabs.forEach((t) => {
+        const isTarget = t === tab;
+        t.setAttribute("aria-selected", String(isTarget));
+        t.tabIndex = isTarget ? 0 : -1;
+      });
+      panels.forEach((panel) => {
+        panel.hidden = panel.id !== tab.getAttribute("aria-controls");
+      });
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => activateTab(tab));
+      tab.addEventListener("keydown", (e) => {
+        let nextIndex = null;
+        if (e.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
+        else if (e.key === "ArrowLeft")
+          nextIndex = (index - 1 + tabs.length) % tabs.length;
+        else if (e.key === "Home") nextIndex = 0;
+        else if (e.key === "End") nextIndex = tabs.length - 1;
+
+        if (nextIndex !== null) {
+          e.preventDefault();
+          activateTab(tabs[nextIndex]);
+          tabs[nextIndex].focus();
+        }
+      });
+    });
+  }
+
+  // ==========================================================================
+  // 4. ELIGIBILITY FAQ ACCORDION
+  // ==========================================================================
+  function renderEligibilityFaqs() {
+    const list = document.getElementById("eligibility-faq-list");
+    if (!list || !Array.isArray(config.eligibilityFaqs)) return;
+
+    list.innerHTML = config.eligibilityFaqs
+      .map(
+        (faq, idx) => `
+        <div class="faq-item">
+          <button
+            type="button"
+            class="faq-trigger"
+            id="faq-btn-${idx}"
+            aria-expanded="${idx === 0 ? "true" : "false"}"
+            aria-controls="faq-panel-${idx}"
+          >
+            <span>${escapeHtml(faq.question)}</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M6 9l6 6 6-6"
+              />
+            </svg>
+          </button>
+          <div
+            class="faq-panel"
+            id="faq-panel-${idx}"
+            role="region"
+            aria-labelledby="faq-btn-${idx}"
+            ${idx === 0 ? "" : "hidden"}
+          >
+            <p>${escapeHtml(faq.answer)}</p>
+          </div>
+        </div>
+      `
+      )
+      .join("");
+
+    list.addEventListener("click", (e) => {
+      const btn = e.target.closest(".faq-trigger");
+      if (!btn) return;
+      const expanded = btn.getAttribute("aria-expanded") === "true";
+      const panel = document.getElementById(btn.getAttribute("aria-controls"));
+      btn.setAttribute("aria-expanded", String(!expanded));
+      if (panel) panel.hidden = expanded;
+    });
+  }
+
+  // ==========================================================================
+  // 5. SCROLL REVEAL, COUNT-UP OBSERVER & STICKY NAV SCROLLSPY
+  // ==========================================================================
+  function setupScrollBehaviors() {
+    // Sticky nav elevation on scroll
+    const siteNav = document.getElementById("site-nav");
+    const onScroll = () => {
+      if (siteNav) {
+        siteNav.classList.toggle("is-scrolled", window.scrollY > 12);
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    // Scroll reveal
+    const revealEls = document.querySelectorAll(".reveal");
+    if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+      revealEls.forEach((el) => el.classList.add("is-visible"));
+    } else {
+      const revealObserver = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
+      );
+      revealEls.forEach((el) => revealObserver.observe(el));
+    }
+
+    // Impact stat count-up trigger
+    const counterEls = document.querySelectorAll(".js-count-up");
+    if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+      counterEls.forEach((el) => animateCounter(el));
+    } else {
+      const counterObserver = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              animateCounter(entry.target);
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.35 }
+      );
+      counterEls.forEach((el) => counterObserver.observe(el));
+    }
+
+    // Active section highlight in sticky nav
+    const navLinks = Array.from(document.querySelectorAll(".nav-link"));
+    const sections = navLinks
+      .map((link) => {
+        const id = link.getAttribute("href");
+        return id && id.startsWith("#") ? document.querySelector(id) : null;
+      })
+      .filter(Boolean);
+
+    function setActiveNav(activeId) {
+      navLinks.forEach((link) => {
+        link.classList.toggle(
+          "is-active",
+          activeId !== null && link.getAttribute("href") === activeId
+        );
+      });
+    }
+
+    if (sections.length) {
+      const updateActiveOnScroll = () => {
+        const scrollPos = window.scrollY;
+        const nearBottom =
+          window.innerHeight + scrollPos >= document.documentElement.scrollHeight - 40;
+
+        if (nearBottom) {
+          setActiveNav("#contact");
+          return;
+        }
+
+        const threshold = scrollPos + 160;
+        let currentId = null;
+        sections.forEach((sec) => {
+          if (sec.offsetTop <= threshold) {
+            currentId = `#${sec.id}`;
+          }
+        });
+        setActiveNav(currentId);
+      };
+
+      window.addEventListener("scroll", updateActiveOnScroll, { passive: true });
+      updateActiveOnScroll();
+    }
+  }
+
+  // ==========================================================================
+  // 6. FULL-SCREEN WARM PARCHMENT MOBILE MENU (WITH ANIMATED MORPH BUTTON)
+  // ==========================================================================
+  function setupMobileMenu() {
+    const menuBtn = document.getElementById("mobile-menu-btn");
+    const overlay = document.getElementById("mobile-menu-overlay");
+    if (!menuBtn || !overlay) return;
+
+    function isOpen() {
+      return overlay.classList.contains("is-open");
+    }
+
+    function openMenu() {
+      overlay.hidden = false;
+      requestAnimationFrame(() => {
+        overlay.classList.add("is-open");
+      });
+      overlay.setAttribute("aria-hidden", "false");
+      menuBtn.classList.add("is-open");
+      menuBtn.setAttribute("aria-expanded", "true");
+      menuBtn.setAttribute("aria-label", "Close navigation menu");
+      document.body.classList.add("modal-open");
+    }
+
+    function closeMenu(options = { restoreFocus: false }) {
+      if (!isOpen() && overlay.hidden) return;
+      overlay.classList.remove("is-open");
+      overlay.setAttribute("aria-hidden", "true");
+      menuBtn.classList.remove("is-open");
+      menuBtn.setAttribute("aria-expanded", "false");
+      menuBtn.setAttribute("aria-label", "Open navigation menu");
+      document.body.classList.remove("modal-open");
+
+      setTimeout(() => {
+        if (!overlay.classList.contains("is-open")) {
+          overlay.hidden = true;
+        }
+      }, 290);
+
+      if (options.restoreFocus) {
+        menuBtn.focus();
+      }
+    }
+
+    menuBtn.addEventListener("click", () => {
+      if (isOpen()) {
+        closeMenu();
+      } else {
+        openMenu();
+      }
+    });
+
+    // Close menu when navigating to any section or launching a modal
+    overlay.querySelectorAll(".mobile-nav-link").forEach((link) => {
+      link.addEventListener("click", () => closeMenu());
+    });
+
+    overlay.querySelectorAll("[data-open-modal], .js-open-reminder").forEach((btn) => {
+      btn.addEventListener("click", () => closeMenu());
+    });
+
+    // Also close menu if user clicks the navbar Donate pill while menu is open
+    const navDonateBtn = document.querySelector(".btn-nav-donate");
+    if (navDonateBtn) {
+      navDonateBtn.addEventListener("click", () => {
+        if (isOpen()) closeMenu();
+      });
+    }
+
+    // Close on Escape key
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && isOpen()) {
+        e.preventDefault();
+        closeMenu({ restoreFocus: true });
+      }
+    });
+
+    // Close automatically if resized back up to desktop breakpoint
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 1060 && isOpen()) {
+        closeMenu();
+      }
+    });
+  }
+
+  // ==========================================================================
+  // 7. ACCESSIBLE MODAL MANAGER (Focus Trap, Escape, Return Focus)
+  // ==========================================================================
+  let activeModal = null;
+  let lastFocusedTrigger = null;
+
+  function getFocusableElements(container) {
+    return Array.from(
+      container.querySelectorAll(
+        'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      )
+    ).filter((el) => el.offsetParent !== null);
+  }
+
+  function resetModalViews(modal) {
+    const formView = modal.querySelector("[data-form-view]");
+    const successView = modal.querySelector("[data-success-view]");
+    if (formView && successView) {
+      formView.hidden = false;
+      successView.hidden = true;
+    }
+    modal.querySelectorAll(".form-error").forEach((err) => {
+      err.hidden = true;
+      err.textContent = "";
+    });
+  }
+
+  function openModal(modalId, triggerEl) {
+    const modal = document.getElementById(modalId);
+    if (!modal) return;
+
+    if (activeModal && activeModal !== modal) {
+      closeModal(activeModal, { restoreFocus: false });
+    }
+
+    lastFocusedTrigger = triggerEl || document.activeElement;
+    resetModalViews(modal);
+
+    modal.hidden = false;
+    document.body.classList.add("modal-open");
+    activeModal = modal;
+
+    requestAnimationFrame(() => {
+      modal.classList.add("is-open");
+      const focusables = getFocusableElements(modal);
+      if (focusables.length) {
+        focusables[0].focus();
+      }
+    });
+  }
+
+  function closeModal(modal, options = { restoreFocus: true }) {
+    const target = modal || activeModal;
+    if (!target) return;
+
+    target.classList.remove("is-open");
+    document.body.classList.remove("modal-open");
+
+    setTimeout(() => {
+      if (!target.classList.contains("is-open")) {
+        target.hidden = true;
+      }
+    }, 200);
+
+    if (activeModal === target) {
+      activeModal = null;
+    }
+
+    if (options.restoreFocus && lastFocusedTrigger && typeof lastFocusedTrigger.focus === "function") {
+      lastFocusedTrigger.focus();
+      lastFocusedTrigger = null;
+    }
+  }
+
+  // Focus trap & Escape handler
+  document.addEventListener("keydown", (e) => {
+    if (!activeModal) return;
+
+    if (e.key === "Escape") {
+      e.preventDefault();
+      closeModal(activeModal);
+      return;
+    }
+
+    if (e.key === "Tab") {
+      const focusables = getFocusableElements(activeModal);
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
+
+  // ==========================================================================
+  // 8. VOLUNTEER / PARTNER MODE SWITCHING
+  // ==========================================================================
+  function setVolunteerMode(mode) {
+    const normalized = mode === "partner" ? "partner" : "volunteer";
+    const typeInput = document.getElementById("volunteer-type-input");
+    const orgLabel = document.getElementById("vol-org-label");
+    const submitBtn = document.getElementById("volunteer-submit-btn");
+    const eyebrow = document.getElementById("volunteer-modal-eyebrow");
+    const driveCheckbox = document.querySelector(
+      '#volunteer-form input[value="Host a Gift Drive"]'
+    );
+
+    if (typeInput) typeInput.value = normalized;
+    if (orgLabel) {
+      orgLabel.textContent =
+        normalized === "partner"
+          ? "Church, School, Civic Group, or Business"
+          : "Church, School, or Group (Optional)";
+    }
+    if (submitBtn) {
+      submitBtn.textContent =
+        normalized === "partner"
+          ? "Submit Partner Inquiry"
+          : "Submit Volunteer Interest";
+    }
+    if (eyebrow) {
+      eyebrow.textContent =
+        normalized === "partner" ? "COMMUNITY PARTNERSHIPS" : "SERVE OUR COMMUNITY";
+    }
+
+    document.querySelectorAll("[data-mode-choice]").forEach((btn) => {
+      const isMatch = btn.dataset.modeChoice === normalized;
+      btn.classList.toggle("is-active", isMatch);
+      btn.setAttribute("aria-checked", String(isMatch));
+    });
+
+    if (driveCheckbox && normalized === "partner") {
+      driveCheckbox.checked = true;
+    }
+  }
+
+  // ==========================================================================
+  // 9. WIRE UP TRIGGERS, COLLAPSIBLES & FORM SUBMISSIONS
+  // ==========================================================================
+  async function postOptionalEndpoint(url, payload) {
+    if (!url) return;
+    try {
+      await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload),
+      });
+    } catch (_) {
+      // Gracefully keep UI confirmation even if offline / CORS not yet enabled
+    }
+  }
+
+  function setupInteractions() {
+    // Delegated click handler for modal triggers, reminders, and modal close
+    document.addEventListener("click", (e) => {
+      const openBtn = e.target.closest("[data-open-modal]");
+      if (openBtn) {
+        const modalId = openBtn.dataset.openModal;
+        if (modalId === "volunteer-modal") {
+          setVolunteerMode(openBtn.dataset.volunteerMode || "volunteer");
+        }
+        openModal(modalId, openBtn);
+        return;
+      }
+
+      const switchBtn = e.target.closest("[data-switch-modal]");
+      if (switchBtn) {
+        const targetId = switchBtn.dataset.switchModal;
+        if (targetId === "volunteer-modal") {
+          setVolunteerMode(switchBtn.dataset.volunteerMode || "partner");
+        }
+        openModal(targetId, lastFocusedTrigger);
+        return;
+      }
+
+      const reminderBtn = e.target.closest(".js-open-reminder");
+      if (reminderBtn) {
+        if (config.program.applicationsOpen && config.program.applicationUrl) {
+          window.open(config.program.applicationUrl, "_blank", "noopener,noreferrer");
+        } else {
+          openModal("reminder-modal", reminderBtn);
+        }
+        return;
+      }
+
+      const closeBtn = e.target.closest("[data-close-modal]");
+      if (closeBtn) {
+        closeModal(closeBtn.closest(".modal-overlay"));
+        return;
+      }
+
+      // Click backdrop to close modal
+      if (e.target.classList.contains("modal-overlay")) {
+        closeModal(e.target);
+      }
+    });
+
+    // Inline collapsible Gift Guide toggle
+    const giftToggle = document.getElementById("inline-gift-guide-toggle");
+    const giftPanel = document.getElementById("inline-gift-guide-panel");
+    if (giftToggle && giftPanel) {
+      giftToggle.addEventListener("click", () => {
+        const isExpanded = giftToggle.getAttribute("aria-expanded") === "true";
+        giftToggle.setAttribute("aria-expanded", String(!isExpanded));
+        giftPanel.hidden = isExpanded;
+      });
+    }
+
+    // Donate online button
+    const donateOnlineBtn = document.getElementById("donate-online-btn");
+    const donateMailDetails = document.getElementById("donate-mail-details");
+    if (donateOnlineBtn) {
+      donateOnlineBtn.addEventListener("click", () => {
+        if (config.links.donateUrl) {
+          window.open(config.links.donateUrl, "_blank", "noopener,noreferrer");
+        } else if (donateMailDetails) {
+          donateMailDetails.hidden = !donateMailDetails.hidden;
+        }
+      });
+    }
+
+    // Volunteer / Partner segmented switcher
+    document.querySelectorAll("[data-mode-choice]").forEach((btn) => {
+      btn.addEventListener("click", () => setVolunteerMode(btn.dataset.modeChoice));
+    });
+
+    // FORM 1: 2027 Application Reminder Signup
+    const reminderForm = document.getElementById("reminder-form");
+    if (reminderForm) {
+      reminderForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const errorEl = document.getElementById("reminder-error");
+        const name = reminderForm.name.value.trim();
+        const email = reminderForm.email.value.trim();
+        const phone = reminderForm.phone.value.trim();
+        const childrenCount = reminderForm.childrenCount.value;
+
+        if (!name) {
+          errorEl.textContent = "Please enter your name.";
+          errorEl.hidden = false;
+          reminderForm.name.focus();
+          return;
+        }
+        if (!email && !phone) {
+          errorEl.textContent =
+            "Please enter an email address or a mobile phone number so we can notify you.";
+          errorEl.hidden = false;
+          reminderForm.email.focus();
+          return;
+        }
+        if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          errorEl.textContent = "Please enter a valid email address.";
+          errorEl.hidden = false;
+          reminderForm.email.focus();
+          return;
+        }
+
+        errorEl.hidden = true;
+        const payload = {
+          type: "2027_reminder",
+          name,
+          email,
+          phone,
+          childrenCount,
+          submittedAt: new Date().toISOString(),
+        };
+
+        await postOptionalEndpoint(config.links.reminderFormEndpoint, payload);
+
+        const contactSummary = [email, phone].filter(Boolean).join(" and ");
+        const modal = document.getElementById("reminder-modal");
+        document.getElementById(
+          "reminder-success-msg"
+        ).textContent = `Thank you, ${name}! We’ve recorded your reminder request for ${contactSummary} and will reach out when ${config.program.nextOpenYear} applications open.`;
+
+        modal.querySelector("[data-form-view]").hidden = true;
+        modal.querySelector("[data-success-view]").hidden = false;
+        reminderForm.reset();
+      });
+    }
+
+    // FORM 2: Eligibility Question Form
+    const eligForm = document.getElementById("eligibility-form");
+    if (eligForm) {
+      eligForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const errorEl = document.getElementById("eligibility-error");
+        const name = eligForm.name.value.trim();
+        const contact = eligForm.contact.value.trim();
+        const question = eligForm.question.value.trim();
+
+        if (!name || !contact || !question) {
+          errorEl.textContent =
+            "Please fill in your name, phone or email, and your question.";
+          errorEl.hidden = false;
+          return;
+        }
+
+        errorEl.hidden = true;
+        await postOptionalEndpoint(config.links.eligibilityFormEndpoint, {
+          type: "eligibility_question",
+          name,
+          contact,
+          question,
+          submittedAt: new Date().toISOString(),
+        });
+
+        const box = eligForm.closest(".eligibility-question-box");
+        document.getElementById(
+          "eligibility-success-msg"
+        ).textContent = `Thank you, ${name}. Your question has been noted — our team will follow up at ${contact}. For faster answers, you can also call ${config.contact.directorName} at ${config.contact.phoneDisplay}.`;
+
+        box.querySelector("[data-form-view]").hidden = true;
+        box.querySelector("[data-success-view]").hidden = false;
+        eligForm.reset();
+      });
+    }
+
+    // FORM 3: Volunteer / Partner Interest Form
+    const volunteerForm = document.getElementById("volunteer-form");
+    if (volunteerForm) {
+      volunteerForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const errorEl = document.getElementById("volunteer-error");
+        const name = volunteerForm.name.value.trim();
+        const email = volunteerForm.email.value.trim();
+        const phone = volunteerForm.phone.value.trim();
+        const organization = volunteerForm.organization.value.trim();
+        const notes = volunteerForm.notes.value.trim();
+        const involvementType = volunteerForm.involvementType.value;
+        const selectedRoles = Array.from(
+          volunteerForm.querySelectorAll('input[name="roles"]:checked')
+        ).map((input) => input.value);
+
+        if (!name) {
+          errorEl.textContent = "Please enter your name.";
+          errorEl.hidden = false;
+          volunteerForm.name.focus();
+          return;
+        }
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          errorEl.textContent = "Please enter a valid email address.";
+          errorEl.hidden = false;
+          volunteerForm.email.focus();
+          return;
+        }
+        if (selectedRoles.length === 0) {
+          errorEl.textContent = "Please select at least one way you would like to help.";
+          errorEl.hidden = false;
+          return;
+        }
+
+        errorEl.hidden = true;
+        await postOptionalEndpoint(config.links.volunteerFormEndpoint, {
+          type: involvementType,
+          name,
+          organization,
+          email,
+          phone,
+          roles: selectedRoles,
+          notes,
+          submittedAt: new Date().toISOString(),
+        });
+
+        const modal = document.getElementById("volunteer-modal");
+        const roleList = selectedRoles.join(", ");
+        const orgNote = organization ? ` (${organization})` : "";
+        document.getElementById(
+          "volunteer-success-msg"
+        ).textContent = `Thank you, ${name}${orgNote}! We’ve received your interest in: ${roleList}. Our team will follow up at ${email} with upcoming dates and details.`;
+
+        modal.querySelector("[data-form-view]").hidden = true;
+        modal.querySelector("[data-success-view]").hidden = false;
+        volunteerForm.reset();
+        setVolunteerMode("volunteer");
+      });
+    }
+  }
+
+  // Initialize everything once DOM is ready
+  hydrateFromConfig();
+  setupScrollBehaviors();
+  setupMobileMenu();
+  setupInteractions();
+})();
