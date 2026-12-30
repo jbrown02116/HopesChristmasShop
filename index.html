@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hope’s Christmas Shop — Boone County, Indiana</title>
+    <meta
+      name="description"
+      content="Hope’s Christmas Shop is a community-run, Christian-values nonprofit in Boone County, Indiana helping local families provide Christmas gifts for children ages 0–15."
+    />
+    <link rel="icon" type="image/png" href="./assets/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- =====================================================================
+         TOP ANNOUNCEMENT BANNER & STICKY NAVIGATION BAR
+    ====================================================================== -->
+    <div class="site-header-wrapper">
+      <div class="announcement-bar" role="region" aria-label="Program announcement">
+        <div class="container announcement-inner">
+          <svg class="announcement-star" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M12 2.5l2.75 5.58 6.16.9-4.46 4.35 1.05 6.14L12 16.57 6.5 19.47l1.05-6.14L3.09 8.98l6.16-.9L12 2.5z"
+            />
+          </svg>
+          <p id="announcement-text">
+            Hope’s Christmas Shop — Helping local families make Christmas brighter for children ages 0–15
+          </p>
+        </div>
+      </div>
+
+      <header class="site-nav" id="site-nav">
+        <div class="container nav-inner">
+          <a href="#top" class="brand-link" aria-label="Hope’s Christmas Shop — Back to top">
+            <span class="brand-logo-wrap" aria-hidden="true">
+              <img
+                src="./assets/logo.png"
+                alt=""
+                class="brand-logo-img js-brand-logo"
+                width="44"
+                height="44"
+              />
+            </span>
+            <span class="brand-text">
+              <span class="brand-name">Hope’s Christmas Shop</span>
+              <span class="brand-sub">Boone County, Indiana</span>
+            </span>
+          </a>
+
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="#mission" class="nav-link">Mission</a>
+            <a href="#for-families" class="nav-link">For Families</a>
+            <a href="#eligibility" class="nav-link">Eligibility</a>
+            <a href="#community" class="nav-link">Community</a>
+            <a href="#get-involved" class="nav-link">Get Involved</a>
+            <a href="#contact" class="nav-link">Contact Us</a>
+          </nav>
+
+          <div class="nav-right-actions">
+            <button
+              type="button"
+              class="btn btn-primary btn-nav-donate"
+              data-open-modal="donate-modal"
+            >
+              <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"
+                />
+              </svg>
+              <span>Donate</span>
+            </button>
+
+            <button
+              type="button"
+              class="mobile-menu-btn"
+              id="mobile-menu-btn"
+              aria-label="Open navigation menu"
+              aria-expanded="false"
+              aria-controls="mobile-menu-overlay"
+            >
+              <span class="hamburger-lines" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </header>
+    </div>
+
+    <!-- Full-Screen Warm Parchment Mobile Menu Overlay -->
+    <div
+      class="mobile-menu-overlay"
+      id="mobile-menu-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Navigation menu"
+      aria-hidden="true"
+      hidden
+    >
+      <div class="mobile-menu-inner">
+        <div class="mobile-menu-emblem" aria-hidden="true">
+          <img
+            src="./assets/logo.png"
+            alt=""
+            class="js-brand-logo"
+            width="84"
+            height="84"
+          />
+        </div>
+
+        <nav class="mobile-nav-list" aria-label="Mobile navigation">
+          <a href="#mission" class="mobile-nav-link">Mission</a>
+          <a href="#for-families" class="mobile-nav-link">For Families</a>
+          <a href="#eligibility" class="mobile-nav-link">Eligibility</a>
+          <a href="#community" class="mobile-nav-link">Community</a>
+          <a href="#get-involved" class="mobile-nav-link">Get Involved</a>
+          <a href="#contact" class="mobile-nav-link">Contact Us</a>
+        </nav>
+
+        <div class="mobile-menu-divider" aria-hidden="true">
+          <span></span>
+          <svg viewBox="0 0 24 24">
+            <path
+              fill="currentColor"
+              d="M12 2.5l2.75 5.58 6.16.9-4.46 4.35 1.05 6.14L12 16.57 6.5 19.47l1.05-6.14L3.09 8.98l6.16-.9L12 2.5z"
+            />
+          </svg>
+          <span></span>
+        </div>
+
+        <div class="mobile-menu-actions">
+          <button
+            type="button"
+            class="btn btn-burgundy btn-block js-open-reminder"
+          >
+            <span class="js-app-status-label">Application re-opens in 2027</span>
+          </button>
+          <div class="mobile-menu-action-row">
+            <button
+              type="button"
+              class="btn btn-primary btn-block"
+              data-open-modal="donate-modal"
+            >
+              Donate
+            </button>
+            <button
+              type="button"
+              class="btn btn-pine btn-block"
+              data-open-modal="volunteer-modal"
+              data-volunteer-mode="volunteer"
+            >
+              Volunteer
+            </button>
+          </div>
+        </div>
+
+        <p class="mobile-menu-contact">
+          Questions? Call Kim Brown at
+          <a href="tel:7654821709">765-482-1709</a>
+        </p>
+      </div>
+    </div>
+
+    <main id="main-content">
+      <!-- ===================================================================
+           HERO SECTION
+      ==================================================================== -->
+      <section class="hero-section" id="top">
+        <div class="hero-bg-decor" aria-hidden="true"></div>
+        <div class="container hero-grid">
+          <div class="hero-copy reveal">
+            <p class="eyebrow eyebrow-burgundy">
+              CHRISTMAS ASSISTANCE FOR LOCAL FAMILIES
+            </p>
+            <h1 class="hero-title">
+              Helping local families make Christmas special for their children
+            </h1>
+            <p class="hero-subtitle">
+              Hope’s Christmas Shop assists local Boone County families who need
+              extra help during the Christmas season. Parents and caregivers of
+              children ages 0–15 can select or pick up holiday gifts in a
+              welcoming, respectful setting designed to make Christmas a little
+              brighter for their children.
+            </p>
+
+            <div class="hero-actions">
+              <button
+                type="button"
+                class="btn btn-burgundy btn-lg js-open-reminder"
+                id="hero-application-btn"
+              >
+                <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"
+                  />
+                </svg>
+                <span class="js-app-status-label">Application re-opens in 2027</span>
+              </button>
+
+              <button
+                type="button"
+                class="btn btn-primary btn-lg"
+                data-open-modal="donate-modal"
+              >
+                <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"
+                  />
+                </svg>
+                <span>Donate</span>
+              </button>
+
+              <button
+                type="button"
+                class="btn btn-pine btn-lg"
+                data-open-modal="volunteer-modal"
+                data-volunteer-mode="volunteer"
+              >
+                <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 7a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"
+                  />
+                </svg>
+                <span>Volunteer</span>
+              </button>
+            </div>
+
+            <div class="hero-trust-strip">
+              <span class="trust-pill">
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                  <path
+                    fill="currentColor"
+                    d="M10 2a6 6 0 0 0-6 6c0 4.5 6 10 6 10s6-5.5 6-10a6 6 0 0 0-6-6zm0 8.2A2.2 2.2 0 1 1 10 5.8a2.2 2.2 0 0 1 0 4.4z"
+                  />
+                </svg>
+                Serving Boone County, IN
+              </span>
+              <span class="trust-pill">
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                  <path
+                    fill="currentColor"
+                    d="M10 17.5l-1.25-1.14C4.3 12.33 1.5 9.78 1.5 6.65 1.5 4.1 3.5 2.1 6.05 2.1c1.44 0 2.82.67 3.95 1.72 1.13-1.05 2.51-1.72 3.95-1.72 2.55 0 4.55 2 4.55 4.55 0 3.13-2.8 5.68-7.25 9.72L10 17.5z"
+                  />
+                </svg>
+                For Children Ages 0–15
+              </span>
+              <span class="trust-pill">
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                  <path
+                    fill="currentColor"
+                    d="M10 2l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 14.2 5.23 16.71l.91-5.32-3.87-3.77 5.34-.78L10 2z"
+                  />
+                </svg>
+                Rooted in Christian Values
+              </span>
+            </div>
+          </div>
+
+          <!-- Clean Hero Logo Badge Container (easy swap via config.js) -->
+          <div class="hero-media reveal reveal-delay-1">
+            <div class="hero-logo-stage">
+              <div class="hero-logo-halo" aria-hidden="true"></div>
+              <div class="hero-logo-frame">
+                <img
+                  src="./assets/logo.png"
+                  alt="Hope’s Christmas Shop circular emblem featuring a forest-green Christmas tree with a subtle cross, gold star, and double gold rings"
+                  class="hero-logo-img js-brand-logo"
+                  width="360"
+                  height="360"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           OUR MISSION SECTION (#mission)
+      ==================================================================== -->
+      <section class="section section-light" id="mission">
+        <div class="container">
+          <div class="section-header centered reveal">
+            <p class="eyebrow">OUR MISSION</p>
+            <h2 class="section-title">
+              Christmas help centered on children, families, and community
+            </h2>
+            <p class="section-lead">
+              Hope’s Christmas Shop helps parents and guardians offer their
+              children meaningful Christmas memories. The program’s mission is
+              rooted in Christian values, emphasizing the importance of sharing,
+              compassion, and celebrating the season through the love and
+              teachings of Jesus Christ.
+            </p>
+          </div>
+
+          <div class="cards-grid-3">
+            <article class="value-card reveal">
+              <div class="value-icon-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.9"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
+                  />
+                </svg>
+              </div>
+              <h3 class="card-title">Dignity</h3>
+              <p class="card-body">
+                We create a respectful experience where parents and caregivers
+                are treated as partners, not recipients.
+              </p>
+            </article>
+
+            <article class="value-card reveal reveal-delay-1">
+              <div class="value-icon-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.9"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"
+                  />
+                </svg>
+              </div>
+              <h3 class="card-title">Choice</h3>
+              <p class="card-body">
+                Parents can select age-appropriate gifts for their children or
+                pick up gifts prepared in advance, based on program
+                availability.
+              </p>
+            </article>
+
+            <article class="value-card reveal reveal-delay-2">
+              <div class="value-icon-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.9"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"
+                  />
+                </svg>
+              </div>
+              <h3 class="card-title">Community</h3>
+              <p class="card-body">
+                Local generosity stays local, connecting donors and volunteers
+                with families in their own community.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           FOR FAMILIES — HOW IT WORKS (#for-families)
+      ==================================================================== -->
+      <section class="section section-muted" id="for-families">
+        <div class="container">
+          <div class="section-header centered reveal">
+            <p class="eyebrow">FOR FAMILIES</p>
+            <h2 class="section-title">How holiday assistance works</h2>
+            <p class="section-lead">
+              Our Christmas assistance program serves local Boone County
+              families with children ages 0–15. Families may register during the
+              announced application period. Eligible families will receive
+              details about gift selection or pickup.
+            </p>
+          </div>
+
+          <ol class="stepper" aria-label="Three steps for holiday assistance">
+            <li class="stepper-item reveal">
+              <div class="step-badge-row">
+                <span class="step-number" aria-hidden="true">1</span>
+                <span class="step-connector" aria-hidden="true"></span>
+              </div>
+              <div class="step-card">
+                <span class="step-label">Step 1</span>
+                <h3 class="card-title">Apply or Register</h3>
+                <p class="card-body">
+                  Complete a family registration form for children ages 0–15
+                  during the posted application period.
+                </p>
+              </div>
+            </li>
+
+            <li class="stepper-item reveal reveal-delay-1">
+              <div class="step-badge-row">
+                <span class="step-number" aria-hidden="true">2</span>
+                <span class="step-connector" aria-hidden="true"></span>
+              </div>
+              <div class="step-card">
+                <span class="step-label">Step 2</span>
+                <h3 class="card-title">Receive Confirmation</h3>
+                <p class="card-body">
+                  Approved families receive details about the date, location,
+                  identification needs, and next steps.
+                </p>
+              </div>
+            </li>
+
+            <li class="stepper-item reveal reveal-delay-2">
+              <div class="step-badge-row">
+                <span class="step-number" aria-hidden="true">3</span>
+              </div>
+              <div class="step-card">
+                <span class="step-label">Step 3</span>
+                <h3 class="card-title">Select or Pick Up Gifts</h3>
+                <p class="card-body">
+                  Parents and caregivers select from available Christmas toys,
+                  books, and games or pick up gifts prepared for their children.
+                </p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           ELIGIBILITY & 2026 PROGRAM DETAILS (#eligibility)
+      ==================================================================== -->
+      <section class="section section-light" id="eligibility">
+        <div class="container eligibility-grid">
+          <!-- Left Column: Who we serve -->
+          <div class="eligibility-copy reveal">
+            <p class="eyebrow">ELIGIBILITY</p>
+            <h2 class="section-title">Who we serve</h2>
+            <p class="section-lead left-aligned">
+              Our program is designed for local Boone County families who need
+              assistance providing Christmas gifts for children ages 0–15.
+              Assistance is based on residency, program guidelines, available
+              donations, and capacity.
+            </p>
+
+            <ul class="check-list">
+              <li>
+                <span class="check-icon" aria-hidden="true">
+                  <svg viewBox="0 0 20 20">
+                    <path
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.4"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M4.5 10.5l3.5 3.5 7.5-8"
+                    />
+                  </svg>
+                </span>
+                <span>Families must live within the local Boone County service area</span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">
+                  <svg viewBox="0 0 20 20">
+                    <path
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.4"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M4.5 10.5l3.5 3.5 7.5-8"
+                    />
+                  </svg>
+                </span>
+                <span>Children receiving gifts must be between the ages of 0 and 15</span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">
+                  <svg viewBox="0 0 20 20">
+                    <path
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.4"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M4.5 10.5l3.5 3.5 7.5-8"
+                    />
+                  </svg>
+                </span>
+                <span>A parent or legal caregiver must complete the family registration</span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">
+                  <svg viewBox="0 0 20 20">
+                    <path
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.4"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M4.5 10.5l3.5 3.5 7.5-8"
+                    />
+                  </svg>
+                </span>
+                <span>Proof of residency or other documentation may be requested</span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">
+                  <svg viewBox="0 0 20 20">
+                    <path
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.4"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M4.5 10.5l3.5 3.5 7.5-8"
+                    />
+                  </svg>
+                </span>
+                <span>Assistance is based on available donations and program capacity</span>
+              </li>
+            </ul>
+
+            <div class="eligibility-cta-wrap">
+              <button
+                type="button"
+                class="btn btn-outline-primary"
+                data-open-modal="eligibility-modal"
+              >
+                <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2" />
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"
+                  />
+                </svg>
+                <span>Ask About Eligibility</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Column: Highlighted 2026 Program Details Card -->
+          <div class="program-card reveal reveal-delay-1">
+            <div class="program-card-header">
+              <span class="program-year-tag" id="program-year-tag">2026 Season</span>
+              <h3 class="program-card-title" id="program-card-title">
+                2026 Christmas Assistance Program — Dates and Times
+              </h3>
+            </div>
+
+            <div class="program-card-body">
+              <ul class="schedule-list" id="schedule-list">
+                <!-- Populated & hydrated dynamically from config.js with static fallback -->
+                <li class="schedule-item">
+                  <div class="schedule-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <rect x="3" y="4" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2" />
+                      <path d="M16 2v4M8 2v4M3 10h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                  </div>
+                  <div class="schedule-content">
+                    <div class="schedule-row-top">
+                      <span class="schedule-label">Applications</span>
+                      <button
+                        type="button"
+                        class="status-pill-closed js-open-reminder"
+                        title="Sign up for a 2027 application reminder"
+                      >
+                        Closed — Re-opens 2027
+                      </button>
+                    </div>
+                    <p class="schedule-date">November 20, 2026</p>
+                  </div>
+                </li>
+
+                <li class="schedule-item">
+                  <div class="schedule-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <rect x="3" y="4" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2" />
+                      <path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </div>
+                  <div class="schedule-content">
+                    <span class="schedule-label">Gift Selection</span>
+                    <p class="schedule-date">12/8/26 – 12/10/26, by appointment only</p>
+                  </div>
+                </li>
+
+                <li class="schedule-item">
+                  <div class="schedule-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <rect x="3" y="4" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2" />
+                      <path d="M16 2v4M8 2v4M3 10h18M12 14v4M10 16h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                  </div>
+                  <div class="schedule-content">
+                    <span class="schedule-label">Pickup</span>
+                    <p class="schedule-date">12/12/26, by appointment only</p>
+                  </div>
+                </li>
+              </ul>
+
+              <!-- Location Alert Callout Box (configurable via config.js toggle) -->
+              <div class="location-callout" id="location-callout" role="note" aria-label="Temporary location notice">
+                <div class="location-callout-top">
+                  <span class="location-alert-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <path
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M12 21s-7-5.68-7-11a7 7 0 1 1 14 0c0 5.32-7 11-7 11z"
+                      />
+                      <circle cx="12" cy="10" r="2.5" fill="currentColor" />
+                    </svg>
+                  </span>
+                  <span class="location-eyebrow" id="location-eyebrow">
+                    2026 Shopping &amp; Pickup Location Update
+                  </span>
+                </div>
+                <p class="location-reason" id="location-reason">
+                  Due to construction at Hope Community Church, pick-up and
+                  parent shopping will be held at:
+                </p>
+                <div class="location-address-block">
+                  <strong id="location-venue">Countryside Christian Fellowship</strong>
+                  <span id="location-address">600 West 500 North, Lebanon, IN 46052</span>
+                </div>
+                <a
+                  id="location-directions-link"
+                  href="https://www.google.com/maps/search/?api=1&query=600+West+500+North%2C+Lebanon%2C+IN+46052"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-gold-outline btn-sm"
+                >
+                  <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M3 11l19-9-9 19-2-8-8-2z"
+                    />
+                  </svg>
+                  <span>Get Directions</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           COMMUNITY IMPACT SECTION (#community)
+      ==================================================================== -->
+      <section class="section section-parchment" id="community">
+        <div class="container">
+          <div class="section-header centered reveal">
+            <p class="eyebrow">COMMUNITY IMPACT</p>
+            <h2 class="section-title">What community generosity makes possible</h2>
+            <p class="section-lead">
+              Every toy donated, dollar contributed, and hour volunteered stays
+              right here in Boone County to bless local families.
+            </p>
+          </div>
+
+          <div class="stats-grid" id="impact-stats-grid" aria-live="polite">
+            <!-- Populated from HCS_CONFIG.impactStats so 3–4 annual metrics are effortless to edit -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           GET INVOLVED SECTION (#get-involved)
+      ==================================================================== -->
+      <section class="section section-light" id="get-involved">
+        <div class="container">
+          <div class="section-header centered reveal">
+            <p class="eyebrow">GET INVOLVED</p>
+            <h2 class="section-title">Help make Christmas brighter</h2>
+            <p class="section-lead">
+              There are many ways to support local children and families,
+              whether you give a gift, make a financial contribution, volunteer
+              your time, or organize a collection.
+            </p>
+          </div>
+
+          <div class="cards-grid-3 action-cards-grid">
+            <!-- Donate Card -->
+            <article class="action-card reveal">
+              <div class="action-card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.9"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"
+                  />
+                </svg>
+              </div>
+              <h3 class="card-title">Donate</h3>
+              <p class="card-body">
+                Provide new, unwrapped toys, books, games, or a financial
+                contribution for children ages 0–15.
+              </p>
+              <div class="action-card-footer">
+                <button
+                  type="button"
+                  class="btn btn-primary btn-block"
+                  data-open-modal="donate-modal"
+                >
+                  Give Today
+                </button>
+              </div>
+            </article>
+
+            <!-- Volunteer Card -->
+            <article class="action-card reveal reveal-delay-1">
+              <div class="action-card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.9"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"
+                  />
+                </svg>
+              </div>
+              <h3 class="card-title">Volunteer</h3>
+              <p class="card-body">
+                Help sort gifts, stock shopping tables, greet families, assist
+                parents, or load vehicles.
+              </p>
+              <div class="action-card-footer">
+                <button
+                  type="button"
+                  class="btn btn-primary btn-block"
+                  data-open-modal="volunteer-modal"
+                  data-volunteer-mode="volunteer"
+                >
+                  Volunteer
+                </button>
+              </div>
+            </article>
+
+            <!-- Become a Partner Card -->
+            <article class="action-card reveal reveal-delay-2">
+              <div class="action-card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.9"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6M9 10h.01M15 10h.01"
+                  />
+                </svg>
+              </div>
+              <h3 class="card-title">Become a Partner</h3>
+              <p class="card-body">
+                Churches, schools, civic groups, and businesses can host a gift
+                drive, sponsor a need, or provide volunteers.
+              </p>
+              <div class="action-card-footer">
+                <button
+                  type="button"
+                  class="btn btn-primary btn-block"
+                  data-open-modal="volunteer-modal"
+                  data-volunteer-mode="partner"
+                >
+                  Partner With Us
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <!-- Collapsible Interactive Gift Ideas Guide (Inline Preview) -->
+          <div class="gift-guide-collapsible reveal">
+            <button
+              type="button"
+              class="collapsible-trigger"
+              id="inline-gift-guide-toggle"
+              aria-expanded="false"
+              aria-controls="inline-gift-guide-panel"
+            >
+              <span class="collapsible-trigger-left">
+                <span class="collapsible-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M12 2l2.4 4.86 5.36.78-3.88 3.78.92 5.34L12 14.24l-4.8 2.52.92-5.34-3.88-3.78 5.36-.78L12 2z"
+                    />
+                  </svg>
+                </span>
+                <span>
+                  <strong class="collapsible-title">Not sure what to buy? Explore our Gift Ideas by Age (0–15)</strong>
+                  <span class="collapsible-sub">Filter new, unwrapped toys, books, and games by age group</span>
+                </span>
+              </span>
+              <svg class="collapsible-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M6 9l6 6 6-6"
+                />
+              </svg>
+            </button>
+
+            <div class="collapsible-panel" id="inline-gift-guide-panel" hidden>
+              <div class="gift-guide-mount" data-gift-guide="inline"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           CLOSING BANNER
+      ==================================================================== -->
+      <section class="closing-banner" aria-labelledby="closing-banner-heading">
+        <div class="container closing-banner-inner reveal">
+          <span class="closing-ornament" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path
+                fill="currentColor"
+                d="M12 2l2.2 5.5L20 9.7l-5.8 2.2L12 17.5l-2.2-5.6L4 9.7l5.8-2.2L12 2z"
+              />
+            </svg>
+          </span>
+          <h2 class="closing-title" id="closing-banner-heading">
+            Every child deserves a little Christmas joy
+          </h2>
+          <p class="closing-copy">
+            Your generosity helps local parents and caregivers provide meaningful
+            Christmas gifts for children ages 0–15 who might otherwise go
+            without. Thank you so much for your support.
+          </p>
+          <div class="closing-actions">
+            <button
+              type="button"
+              class="btn btn-primary btn-lg"
+              data-open-modal="donate-modal"
+            >
+              Give Today
+            </button>
+            <button
+              type="button"
+              class="btn btn-outline-primary btn-lg"
+              data-open-modal="volunteer-modal"
+              data-volunteer-mode="volunteer"
+            >
+              Join Our Volunteers
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =====================================================================
+         FOOTER / CONTACT US (#contact)
+    ====================================================================== -->
+    <footer class="site-footer" id="contact">
+      <div class="container footer-grid">
+        <!-- Left: Logo, Wordmark & Tagline -->
+        <div class="footer-brand">
+          <a href="#top" class="footer-logo-row" aria-label="Hope’s Christmas Shop">
+            <span class="footer-logo-wrap">
+              <img
+                src="./assets/logo.png"
+                alt=""
+                class="js-brand-logo"
+                width="64"
+                height="64"
+              />
+            </span>
+            <div>
+              <p class="footer-brand-name">Hope’s Christmas Shop</p>
+              <p class="footer-tagline">
+                Boone County, Indiana · Serving families with children ages 0–15
+              </p>
+            </div>
+          </a>
+          <p class="footer-mission-note">
+            A community-run, Christian-values nonprofit celebrating the season
+            through compassion, dignity, and local generosity.
+          </p>
+          <nav class="footer-quick-links" aria-label="Footer navigation">
+            <a href="#mission">Mission</a>
+            <a href="#for-families">For Families</a>
+            <a href="#eligibility">Eligibility</a>
+            <a href="#community">Community</a>
+            <a href="#get-involved">Get Involved</a>
+          </nav>
+        </div>
+
+        <!-- Right: Contact Us -->
+        <div class="footer-contact">
+          <h2 class="footer-heading">Contact Us</h2>
+          <dl class="contact-list">
+            <div class="contact-item">
+              <dt>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"
+                  />
+                </svg>
+                <span>Director</span>
+              </dt>
+              <dd id="contact-director">Kim Brown</dd>
+            </div>
+
+            <div class="contact-item">
+              <dt>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+                  />
+                </svg>
+                <span>Phone</span>
+              </dt>
+              <dd>
+                <a href="tel:7654821709" id="contact-phone" class="footer-contact-link">
+                  765-482-1709
+                </a>
+              </dd>
+            </div>
+
+            <div class="contact-item">
+              <dt>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M12 21s-7-5.68-7-11a7 7 0 1 1 14 0c0 5.32-7 11-7 11z"
+                  />
+                  <circle cx="12" cy="10" r="2.5" fill="currentColor" />
+                </svg>
+                <span>Admin Address</span>
+              </dt>
+              <dd>
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=665+West+375+North%2C+Lebanon%2C+IN+46052"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  id="contact-address"
+                  class="footer-contact-link"
+                >
+                  665 West 375 North, Lebanon, IN 46052
+                </a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="container footer-bottom-inner">
+          <p id="footer-copyright">
+            &copy; 2026 Hope’s Christmas Shop · Boone County, Indiana. All rights reserved.
+          </p>
+          <a href="#top" class="back-to-top">
+            Back to top
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M10 15V5M5 10l5-5 5 5"
+              />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- =====================================================================
+         MODAL 1: 2027 APPLICATION REMINDER SIGNUP
+    ====================================================================== -->
+    <div
+      class="modal-overlay"
+      id="reminder-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="reminder-modal-title"
+      hidden
+    >
+      <div class="modal-dialog">
+        <div class="modal-header modal-header-burgundy">
+          <div>
+            <p class="modal-eyebrow">2027 FAMILY REGISTRATION</p>
+            <h2 class="modal-title" id="reminder-modal-title">
+              Get Notified When 2027 Applications Open
+            </h2>
+          </div>
+          <button
+            type="button"
+            class="modal-close-btn"
+            data-close-modal
+            aria-label="Close modal"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M6 6l12 12M18 6L6 18"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <div class="modal-form-view" data-form-view>
+            <p class="modal-intro">
+              2026 applications have closed. Leave your email or mobile number
+              below and we will send a friendly reminder as soon as the 2027
+              Christmas assistance application opens for Boone County families.
+            </p>
+
+            <form id="reminder-form" novalidate>
+              <div class="form-group">
+                <label for="reminder-name" class="form-label">
+                  Full Name <span class="required-mark" aria-hidden="true">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="reminder-name"
+                  name="name"
+                  class="form-input"
+                  placeholder="e.g., Sarah Miller"
+                  autocomplete="name"
+                  required
+                />
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="reminder-email" class="form-label">Email Address</label>
+                  <input
+                    type="email"
+                    id="reminder-email"
+                    name="email"
+                    class="form-input"
+                    placeholder="you@example.com"
+                    autocomplete="email"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="reminder-phone" class="form-label">Mobile Phone (SMS)</label>
+                  <input
+                    type="tel"
+                    id="reminder-phone"
+                    name="phone"
+                    class="form-input"
+                    placeholder="765-555-0123"
+                    autocomplete="tel"
+                  />
+                </div>
+              </div>
+              <p class="form-hint">
+                Please provide at least an email address or a mobile phone number.
+              </p>
+
+              <div class="form-group">
+                <label for="reminder-children" class="form-label">
+                  Number of Children Ages 0–15 (Optional)
+                </label>
+                <select id="reminder-children" name="childrenCount" class="form-input">
+                  <option value="">Prefer not to say</option>
+                  <option value="1">1 child</option>
+                  <option value="2">2 children</option>
+                  <option value="3">3 children</option>
+                  <option value="4">4 children</option>
+                  <option value="5+">5 or more children</option>
+                </select>
+              </div>
+
+              <p class="form-error" id="reminder-error" role="alert" hidden></p>
+
+              <div class="modal-footer-actions">
+                <button type="button" class="btn btn-ghost" data-close-modal>
+                  Cancel
+                </button>
+                <button type="submit" class="btn btn-burgundy">
+                  Notify Me in 2027
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="modal-success-view" data-success-view hidden>
+            <div class="success-icon-circle" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M5 13l4 4L19 7"
+                />
+              </svg>
+            </div>
+            <h3 class="success-title">You’re on the 2027 Reminder List!</h3>
+            <p class="success-message" id="reminder-success-msg"></p>
+            <p class="success-sub">
+              Need immediate assistance or have a question? Call Director Kim
+              Brown at <a href="tel:7654821709">765-482-1709</a>.
+            </p>
+            <button type="button" class="btn btn-primary" data-close-modal>
+              Done
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL 2: ASK ABOUT ELIGIBILITY & QUICK FAQ ACCORDION
+    ====================================================================== -->
+    <div
+      class="modal-overlay"
+      id="eligibility-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="eligibility-modal-title"
+      hidden
+    >
+      <div class="modal-dialog modal-dialog-lg">
+        <div class="modal-header modal-header-green">
+          <div>
+            <p class="modal-eyebrow">FAMILY GUIDELINES &amp; FAQ</p>
+            <h2 class="modal-title" id="eligibility-modal-title">
+              Eligibility &amp; Frequently Asked Questions
+            </h2>
+          </div>
+          <button
+            type="button"
+            class="modal-close-btn"
+            data-close-modal
+            aria-label="Close modal"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M6 6l12 12M18 6L6 18"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <div class="faq-accordion" id="eligibility-faq-list">
+            <!-- Populated dynamically from HCS_CONFIG.eligibilityFaqs -->
+          </div>
+
+          <div class="eligibility-question-box">
+            <div class="modal-form-view" data-form-view>
+              <h3 class="sub-modal-heading">Still have an eligibility question?</h3>
+              <p class="modal-intro compact">
+                Call Program Director Kim Brown directly at
+                <a href="tel:7654821709" class="inline-link">765-482-1709</a>,
+                or send a quick note below.
+              </p>
+
+              <form id="eligibility-form" novalidate>
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="elig-name" class="form-label">
+                      Your Name <span class="required-mark" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="elig-name"
+                      name="name"
+                      class="form-input"
+                      placeholder="Your full name"
+                      required
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="elig-contact" class="form-label">
+                      Phone or Email <span class="required-mark" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="elig-contact"
+                      name="contact"
+                      class="form-input"
+                      placeholder="765-555-0123 or email"
+                      required
+                    />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="elig-question" class="form-label">
+                    Your Question <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <textarea
+                    id="elig-question"
+                    name="question"
+                    rows="3"
+                    class="form-input"
+                    placeholder="Ask about Boone County residency, child ages, documentation, or appointment details..."
+                    required
+                  ></textarea>
+                </div>
+                <p class="form-error" id="eligibility-error" role="alert" hidden></p>
+                <div class="modal-footer-actions">
+                  <a href="tel:7654821709" class="btn btn-outline-primary">
+                    Call 765-482-1709
+                  </a>
+                  <button type="submit" class="btn btn-primary">
+                    Send Question
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <div class="modal-success-view" data-success-view hidden>
+              <div class="success-icon-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M5 13l4 4L19 7"
+                  />
+                </svg>
+              </div>
+              <h3 class="success-title">Question Received</h3>
+              <p class="success-message" id="eligibility-success-msg"></p>
+              <button type="button" class="btn btn-primary" data-close-modal>
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL 3: DONATE & INTERACTIVE GIFT GUIDE
+    ====================================================================== -->
+    <div
+      class="modal-overlay"
+      id="donate-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="donate-modal-title"
+      hidden
+    >
+      <div class="modal-dialog modal-dialog-lg">
+        <div class="modal-header modal-header-green">
+          <div>
+            <p class="modal-eyebrow">SUPPORT BOONE COUNTY CHILDREN</p>
+            <h2 class="modal-title" id="donate-modal-title">
+              Donate Gifts or Give Financially
+            </h2>
+          </div>
+          <button
+            type="button"
+            class="modal-close-btn"
+            data-close-modal
+            aria-label="Close modal"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M6 6l12 12M18 6L6 18"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <!-- Financial Giving Highlight Strip -->
+          <div class="donate-financial-box">
+            <div class="donate-financial-copy">
+              <h3>Make a Financial Contribution</h3>
+              <p>
+                Financial gifts allow our team to purchase high-need items
+                (especially for older children and teens) so every family leaves
+                with thoughtful gifts.
+              </p>
+            </div>
+            <div class="donate-financial-actions">
+              <button
+                type="button"
+                class="btn btn-primary"
+                id="donate-online-btn"
+              >
+                Give Financially
+              </button>
+            </div>
+          </div>
+
+          <div class="donate-mail-details" id="donate-mail-details" hidden>
+            <p>
+              <strong>By Check or In Person:</strong> Make checks payable to
+              <span class="js-check-payable">Hope’s Christmas Shop</span> and
+              send or deliver to
+              <strong class="js-admin-address-inline">665 West 375 North, Lebanon, IN 46052</strong>.
+              For drop-off coordination or group sponsorships, call Kim Brown at
+              <a href="tel:7654821709" class="inline-link">765-482-1709</a>.
+            </p>
+          </div>
+
+          <!-- Interactive Age-Group Gift Guide Tabs -->
+          <div class="donate-gift-section">
+            <div class="donate-gift-header">
+              <h3>New, Unwrapped Gift Ideas by Age Group</h3>
+              <p>
+                All donated toys, books, and games should be <strong>new and unwrapped</strong> so
+                parents can see and choose the right gifts for their children.
+              </p>
+            </div>
+            <div class="gift-guide-mount" data-gift-guide="modal"></div>
+          </div>
+
+          <div class="modal-footer-actions border-top-actions">
+            <p class="drop-off-note">
+              Planning a group gift drive?
+              <button
+                type="button"
+                class="text-link-btn"
+                data-switch-modal="volunteer-modal"
+                data-volunteer-mode="partner"
+              >
+                Partner with us &rarr;
+              </button>
+            </p>
+            <button type="button" class="btn btn-ghost" data-close-modal>
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL 4: VOLUNTEER & PARTNER INTEREST FORM
+    ====================================================================== -->
+    <div
+      class="modal-overlay"
+      id="volunteer-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="volunteer-modal-title"
+      hidden
+    >
+      <div class="modal-dialog modal-dialog-lg">
+        <div class="modal-header modal-header-green">
+          <div>
+            <p class="modal-eyebrow" id="volunteer-modal-eyebrow">SERVE OUR COMMUNITY</p>
+            <h2 class="modal-title" id="volunteer-modal-title">
+              Volunteer &amp; Community Partner Interest
+            </h2>
+          </div>
+          <button
+            type="button"
+            class="modal-close-btn"
+            data-close-modal
+            aria-label="Close modal"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M6 6l12 12M18 6L6 18"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <div class="modal-form-view" data-form-view>
+            <!-- Mode Switcher: Individual Volunteer vs Group Partner -->
+            <div class="segmented-control" role="radiogroup" aria-label="Involvement type">
+              <button
+                type="button"
+                class="segmented-btn is-active"
+                data-mode-choice="volunteer"
+                aria-checked="true"
+                role="radio"
+              >
+                Individual Volunteer
+              </button>
+              <button
+                type="button"
+                class="segmented-btn"
+                data-mode-choice="partner"
+                aria-checked="false"
+                role="radio"
+              >
+                Church, School, or Business Partner
+              </button>
+            </div>
+
+            <form id="volunteer-form" novalidate>
+              <input type="hidden" id="volunteer-type-input" name="involvementType" value="volunteer" />
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="vol-name" class="form-label">
+                    Full Name <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="vol-name"
+                    name="name"
+                    class="form-input"
+                    placeholder="Your full name"
+                    autocomplete="name"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="vol-org" class="form-label" id="vol-org-label">
+                    Church, School, or Group (Optional)
+                  </label>
+                  <input
+                    type="text"
+                    id="vol-org"
+                    name="organization"
+                    class="form-input"
+                    placeholder="e.g., Local Church or Business"
+                    autocomplete="organization"
+                  />
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="vol-email" class="form-label">
+                    Email Address <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="email"
+                    id="vol-email"
+                    name="email"
+                    class="form-input"
+                    placeholder="you@example.com"
+                    autocomplete="email"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="vol-phone" class="form-label">Phone Number</label>
+                  <input
+                    type="tel"
+                    id="vol-phone"
+                    name="phone"
+                    class="form-input"
+                    placeholder="765-555-0123"
+                    autocomplete="tel"
+                  />
+                </div>
+              </div>
+
+              <fieldset class="roles-fieldset">
+                <legend class="form-label">
+                  How would you like to help? <span class="required-mark" aria-hidden="true">*</span>
+                </legend>
+                <div class="checkbox-grid">
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="roles" value="Sort Gifts" />
+                    <span class="checkbox-box" aria-hidden="true"></span>
+                    <span>Sort Gifts</span>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="roles" value="Stock Tables" />
+                    <span class="checkbox-box" aria-hidden="true"></span>
+                    <span>Stock Tables</span>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="roles" value="Greet Families" />
+                    <span class="checkbox-box" aria-hidden="true"></span>
+                    <span>Greet Families</span>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="roles" value="Assist Parents" />
+                    <span class="checkbox-box" aria-hidden="true"></span>
+                    <span>Assist Parents</span>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="roles" value="Load Vehicles" />
+                    <span class="checkbox-box" aria-hidden="true"></span>
+                    <span>Load Vehicles</span>
+                  </label>
+                  <label class="checkbox-card">
+                    <input type="checkbox" name="roles" value="Host a Gift Drive" />
+                    <span class="checkbox-box" aria-hidden="true"></span>
+                    <span>Host a Gift Drive</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="form-group">
+                <label for="vol-notes" class="form-label">
+                  Availability or Notes (Optional)
+                </label>
+                <textarea
+                  id="vol-notes"
+                  name="notes"
+                  rows="2"
+                  class="form-input"
+                  placeholder="Share preferred days/times, group size, or gift drive ideas..."
+                ></textarea>
+              </div>
+
+              <p class="form-error" id="volunteer-error" role="alert" hidden></p>
+
+              <div class="modal-footer-actions">
+                <button type="button" class="btn btn-ghost" data-close-modal>
+                  Cancel
+                </button>
+                <button type="submit" class="btn btn-primary" id="volunteer-submit-btn">
+                  Submit Volunteer Interest
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="modal-success-view" data-success-view hidden>
+            <div class="success-icon-circle" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M5 13l4 4L19 7"
+                />
+              </svg>
+            </div>
+            <h3 class="success-title">Thank You for Stepping Up!</h3>
+            <p class="success-message" id="volunteer-success-msg"></p>
+            <p class="success-sub">
+              Questions before we connect? Reach Director Kim Brown at
+              <a href="tel:7654821709">765-482-1709</a>.
+            </p>
+            <button type="button" class="btn btn-primary" data-close-modal>
+              Done
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="./config.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
