@@ -1,15 +1,16 @@
 /**
  * ============================================================================
- * HOPE'S CHRISTMAS SHOP — INTERACTIVE APPLICATION SCRIPT
+ * HOPE'S CHRISTMAS SHOP — EDITORIAL UI OVERHAUL SCRIPT
  * ============================================================================
  * Hydrates dynamic content from window.HCS_CONFIG and powers:
- * - Sticky nav shadow + scrollspy active link highlighting
- * - Accessible mobile navigation drawer
- * - Scroll-reveal animations & count-up impact stats
- * - Interactive Gift Guide tabs (both inline collapsible and Donate modal)
- * - Accessible modal system with focus trapping, Escape close & focus return
- * - Eligibility FAQ accordion + question submission
- * - 2027 Application Reminder signup & Volunteer/Partner interest form
+ * - Floating glass nav elevation + active section scrollspy
+ * - ELM_Automations-style Circular Ink Reveal mobile menu, SVG scroll/hold
+ *   progress rings, tap ripple, haptics, and press-and-hold Quick Actions
+ * - Interactive Family Journey Step Explorer (keyboard + button navigation)
+ * - Scroll-reveal animations & animated count-up impact stats
+ * - On-page Interactive Gift Guide Studio + one-click Copy Shopping List
+ * - One-click Copy Address + floating Toast notification system
+ * - Accessible focus-trapped modals (Reminder, Eligibility FAQ, Donate, Volunteer)
  */
 
 (function () {
@@ -22,14 +23,12 @@
     "(prefers-reduced-motion: reduce)"
   ).matches;
 
-  // Helper: build Google Maps search URL
   function mapsUrl(query) {
     return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
       query
     )}`;
   }
 
-  // Helper: escape HTML safely
   function escapeHtml(str) {
     return String(str)
       .replace(/&/g, "&amp;")
@@ -39,11 +38,43 @@
       .replace(/'/g, "&#39;");
   }
 
+  // Toast helper
+  let toastTimer = null;
+  function showToast(message) {
+    const toast = document.getElementById("site-toast");
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.add("is-visible");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.classList.remove("is-visible");
+    }, 2600);
+  }
+
+  async function copyToClipboard(text, successMsg) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      }
+      showToast(successMsg);
+    } catch (_) {
+      showToast("Unable to copy automatically — please select and copy.");
+    }
+  }
+
   // ==========================================================================
-  // 1. HYDRATE SITE FROM HCS_CONFIG (Easy Annual Config)
+  // 1. HYDRATE SITE FROM HCS_CONFIG
   // ==========================================================================
   function hydrateFromConfig() {
-    // Announcement & logos
     const announcementEl = document.getElementById("announcement-text");
     if (announcementEl && config.branding.announcementText) {
       announcementEl.textContent = config.branding.announcementText;
@@ -56,7 +87,6 @@
       }
     });
 
-    // Application status buttons (Hero + Mobile drawer)
     const appLabel = config.program.applicationsOpen
       ? config.program.openButtonLabel
       : config.program.closedButtonLabel;
@@ -71,7 +101,7 @@
       heroAppBtn.classList.add("btn-primary");
     }
 
-    // Program Details Card (Year, Dates, Location Notice)
+    // Program Details Board
     const yearTag = document.getElementById("program-year-tag");
     const cardTitle = document.getElementById("program-card-title");
     if (yearTag) yearTag.textContent = `${config.program.year} Season`;
@@ -137,7 +167,7 @@
       `;
     }
 
-    // Location Notice Toggle
+    // Location Notice & Hero Showcase Glance
     const locationBox = document.getElementById("location-callout");
     if (locationBox && config.program.locationNotice) {
       const notice = config.program.locationNotice;
@@ -150,16 +180,20 @@
         const venueEl = document.getElementById("location-venue");
         const addrEl = document.getElementById("location-address");
         const dirLink = document.getElementById("location-directions-link");
+        const glanceVenue = document.getElementById("hero-glance-venue");
+        const glanceAddr = document.getElementById("hero-glance-addr");
 
         if (eyebrowEl) eyebrowEl.textContent = notice.eyebrow;
         if (reasonEl) reasonEl.textContent = notice.reason;
         if (venueEl) venueEl.textContent = notice.venueName;
         if (addrEl) addrEl.textContent = notice.addressLine;
         if (dirLink) dirLink.href = mapsUrl(notice.mapsQuery || notice.addressLine);
+        if (glanceVenue) glanceVenue.textContent = notice.venueName;
+        if (glanceAddr) glanceAddr.textContent = notice.addressLine;
       }
     }
 
-    // Contact Details (Footer + Modals)
+    // Contact Details
     const directorEl = document.getElementById("contact-director");
     const phoneEl = document.getElementById("contact-phone");
     const addrEl = document.getElementById("contact-address");
@@ -187,21 +221,63 @@
       el.textContent = config.contact.adminAddress;
     });
 
-    // Render Impact Stats
     renderImpactStats();
 
-    // Render Gift Guide mounts (inline collapsible + Donate modal)
     document.querySelectorAll(".gift-guide-mount").forEach((mount) => {
       const scope = mount.dataset.giftGuide || "default";
       renderGiftGuide(mount, scope);
     });
 
-    // Render Eligibility FAQs
     renderEligibilityFaqs();
   }
 
   // ==========================================================================
-  // 2. COMMUNITY IMPACT STATS & COUNT-UP ANIMATION
+  // 2. INTERACTIVE FAMILY JOURNEY STEP EXPLORER
+  // ==========================================================================
+  function setupJourneyExplorer() {
+    const tabs = Array.from(document.querySelectorAll("[data-journey-step]"));
+    const panels = Array.from(document.querySelectorAll(".journey-panel"));
+    if (!tabs.length || !panels.length) return;
+
+    function selectStep(stepNum, shouldFocus) {
+      tabs.forEach((tab) => {
+        const isMatch = tab.dataset.journeyStep === String(stepNum);
+        tab.classList.toggle("is-active", isMatch);
+        tab.setAttribute("aria-selected", String(isMatch));
+        tab.tabIndex = isMatch ? 0 : -1;
+        if (isMatch && shouldFocus) tab.focus();
+      });
+
+      panels.forEach((panel) => {
+        panel.hidden = panel.id !== `journey-panel-${stepNum}`;
+      });
+    }
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener("click", () => selectStep(tab.dataset.journeyStep, false));
+      tab.addEventListener("keydown", (e) => {
+        let nextIdx = null;
+        if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+          nextIdx = (idx + 1) % tabs.length;
+        } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+          nextIdx = (idx - 1 + tabs.length) % tabs.length;
+        }
+        if (nextIdx !== null) {
+          e.preventDefault();
+          selectStep(tabs[nextIdx].dataset.journeyStep, true);
+        }
+      });
+    });
+
+    document.querySelectorAll("[data-next-step]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectStep(btn.dataset.nextStep, false);
+      });
+    });
+  }
+
+  // ==========================================================================
+  // 3. COMMUNITY IMPACT STATS & COUNT-UP ANIMATION
   // ==========================================================================
   function renderImpactStats() {
     const grid = document.getElementById("impact-stats-grid");
@@ -250,7 +326,6 @@
     function step(now) {
       const elapsed = now - startTime;
       const progress = Math.min(elapsed / duration, 1);
-      // Ease out cubic
       const eased = 1 - Math.pow(1 - progress, 3);
       const current = Math.round(target * eased);
       el.textContent = `${current.toLocaleString()}${suffix}`;
@@ -266,7 +341,7 @@
   }
 
   // ==========================================================================
-  // 3. INTERACTIVE GIFT GUIDE TABS (AGES 0–2, 3–5, 6–8, 9–11, 12–15)
+  // 4. INTERACTIVE GIFT GUIDE TABS (STUDIO + DONATE MODAL)
   // ==========================================================================
   function renderGiftGuide(container, scope) {
     const groups = config.giftGuide || [];
@@ -372,7 +447,7 @@
   }
 
   // ==========================================================================
-  // 4. ELIGIBILITY FAQ ACCORDION
+  // 5. ELIGIBILITY FAQ ACCORDION
   // ==========================================================================
   function renderEligibilityFaqs() {
     const list = document.getElementById("eligibility-faq-list");
@@ -426,20 +501,18 @@
   }
 
   // ==========================================================================
-  // 5. SCROLL REVEAL, COUNT-UP OBSERVER & STICKY NAV SCROLLSPY
+  // 6. SCROLL REVEAL, COUNT-UP OBSERVER & STICKY NAV SCROLLSPY
   // ==========================================================================
   function setupScrollBehaviors() {
-    // Sticky nav elevation on scroll
     const siteNav = document.getElementById("site-nav");
     const onScroll = () => {
       if (siteNav) {
-        siteNav.classList.toggle("is-scrolled", window.scrollY > 12);
+        siteNav.classList.toggle("is-scrolled", window.scrollY > 18);
       }
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
 
-    // Scroll reveal
     const revealEls = document.querySelectorAll(".reveal");
     if (prefersReducedMotion || !("IntersectionObserver" in window)) {
       revealEls.forEach((el) => el.classList.add("is-visible"));
@@ -458,7 +531,6 @@
       revealEls.forEach((el) => revealObserver.observe(el));
     }
 
-    // Impact stat count-up trigger
     const counterEls = document.querySelectorAll(".js-count-up");
     if (prefersReducedMotion || !("IntersectionObserver" in window)) {
       counterEls.forEach((el) => animateCounter(el));
@@ -472,12 +544,11 @@
             }
           });
         },
-        { threshold: 0.35 }
+        { threshold: 0.3 }
       );
       counterEls.forEach((el) => counterObserver.observe(el));
     }
 
-    // Active section highlight in sticky nav
     const navLinks = Array.from(document.querySelectorAll(".nav-link"));
     const sections = navLinks
       .map((link) => {
@@ -506,7 +577,7 @@
           return;
         }
 
-        const threshold = scrollPos + 160;
+        const threshold = scrollPos + 170;
         let currentId = null;
         sections.forEach((sec) => {
           if (sec.offsetTop <= threshold) {
@@ -522,7 +593,7 @@
   }
 
   // ==========================================================================
-  // 6. MOBILE MENU: CIRCULAR INK REVEAL, LONG-PRESS QUICK ACTIONS,
+  // 7. MOBILE MENU: CIRCULAR INK REVEAL, LONG-PRESS QUICK ACTIONS,
   //    SCROLL-PROGRESS RING, SCROLLSPY & HAPTICS (ELM_Automations style)
   // ==========================================================================
   function setupMobileMenu() {
@@ -665,7 +736,6 @@
       }
     }
 
-    // Measure SVG ring perimeter cleanly
     if (menuScrollRing && typeof menuScrollRing.getTotalLength === "function") {
       try {
         const measured = menuScrollRing.getTotalLength();
@@ -693,7 +763,6 @@
     updateScrollRing();
     updateMobileScrollSpy();
 
-    // Tap vs. Long-Press (~420ms) gesture handler on menuBtn
     let holdTimer = null;
     let holdTriggered = false;
     let startX = 0;
@@ -741,20 +810,12 @@
 
     menuBtn.addEventListener("pointerup", () => {
       cancelHold();
-      if (holdTriggered) {
-        setTimeout(() => {
-          holdTriggered = false;
-        }, 120);
-      }
+      if (holdTriggered) setTimeout(() => (holdTriggered = false), 120);
     });
 
     menuBtn.addEventListener("pointercancel", () => {
       cancelHold();
-      if (holdTriggered) {
-        setTimeout(() => {
-          holdTriggered = false;
-        }, 120);
-      }
+      if (holdTriggered) setTimeout(() => (holdTriggered = false), 120);
     });
 
     menuBtn.addEventListener("pointerleave", cancelHold);
@@ -777,7 +838,6 @@
       }
     });
 
-    // Close overlay on link or CTA click
     overlay.querySelectorAll(".mobile-nav-link").forEach((link) => {
       link.addEventListener("click", () => {
         triggerHaptic(8);
@@ -789,7 +849,6 @@
       btn.addEventListener("click", () => closeMenu());
     });
 
-    // Quick Actions interactions
     if (qaBackdrop) qaBackdrop.addEventListener("click", closeQuickActions);
     if (qaCloseBtn) qaCloseBtn.addEventListener("click", closeQuickActions);
     if (qaMenu) {
@@ -801,7 +860,6 @@
       });
     }
 
-    // Close menu/quick actions when clicking brand link or navbar Donate pill
     const brandLink = document.querySelector(".brand-link");
     if (brandLink) {
       brandLink.addEventListener("click", () => {
@@ -818,7 +876,6 @@
       });
     }
 
-    // Escape closes Quick Actions or Mobile Menu
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         if (qaMenu && qaMenu.classList.contains("open")) {
@@ -832,9 +889,8 @@
       }
     });
 
-    // Auto-close when resizing up to desktop
     if (window.matchMedia) {
-      const desktopMq = window.matchMedia("(min-width: 1061px)");
+      const desktopMq = window.matchMedia("(min-width: 1081px)");
       const handleDesktopResize = (ev) => {
         if (ev.matches) {
           closeMenu();
@@ -848,7 +904,7 @@
   }
 
   // ==========================================================================
-  // 7. ACCESSIBLE MODAL MANAGER (Focus Trap, Escape, Return Focus)
+  // 8. ACCESSIBLE MODAL MANAGER
   // ==========================================================================
   let activeModal = null;
   let lastFocusedTrigger = null;
@@ -892,9 +948,7 @@
     requestAnimationFrame(() => {
       modal.classList.add("is-open");
       const focusables = getFocusableElements(modal);
-      if (focusables.length) {
-        focusables[0].focus();
-      }
+      if (focusables.length) focusables[0].focus();
     });
   }
 
@@ -911,17 +965,18 @@
       }
     }, 200);
 
-    if (activeModal === target) {
-      activeModal = null;
-    }
+    if (activeModal === target) activeModal = null;
 
-    if (options.restoreFocus && lastFocusedTrigger && typeof lastFocusedTrigger.focus === "function") {
+    if (
+      options.restoreFocus &&
+      lastFocusedTrigger &&
+      typeof lastFocusedTrigger.focus === "function"
+    ) {
       lastFocusedTrigger.focus();
       lastFocusedTrigger = null;
     }
   }
 
-  // Focus trap & Escape handler
   document.addEventListener("keydown", (e) => {
     if (!activeModal) return;
 
@@ -948,7 +1003,7 @@
   });
 
   // ==========================================================================
-  // 8. VOLUNTEER / PARTNER MODE SWITCHING
+  // 9. VOLUNTEER / PARTNER MODE, COPY TOOLS & FORM SUBMISSIONS
   // ==========================================================================
   function setVolunteerMode(mode) {
     const normalized = mode === "partner" ? "partner" : "volunteer";
@@ -989,9 +1044,6 @@
     }
   }
 
-  // ==========================================================================
-  // 9. WIRE UP TRIGGERS, COLLAPSIBLES & FORM SUBMISSIONS
-  // ==========================================================================
   async function postOptionalEndpoint(url, payload) {
     if (!url) return;
     try {
@@ -1000,13 +1052,10 @@
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(payload),
       });
-    } catch (_) {
-      // Gracefully keep UI confirmation even if offline / CORS not yet enabled
-    }
+    } catch (_) {}
   }
 
   function setupInteractions() {
-    // Delegated click handler for modal triggers, reminders, and modal close
     document.addEventListener("click", (e) => {
       const openBtn = e.target.closest("[data-open-modal]");
       if (openBtn) {
@@ -1044,20 +1093,37 @@
         return;
       }
 
-      // Click backdrop to close modal
       if (e.target.classList.contains("modal-overlay")) {
         closeModal(e.target);
       }
     });
 
-    // Inline collapsible Gift Guide toggle
-    const giftToggle = document.getElementById("inline-gift-guide-toggle");
-    const giftPanel = document.getElementById("inline-gift-guide-panel");
-    if (giftToggle && giftPanel) {
-      giftToggle.addEventListener("click", () => {
-        const isExpanded = giftToggle.getAttribute("aria-expanded") === "true";
-        giftToggle.setAttribute("aria-expanded", String(!isExpanded));
-        giftPanel.hidden = isExpanded;
+    // Copy 2026 Location Address
+    const copyLocBtn = document.getElementById("copy-location-btn");
+    if (copyLocBtn && config.program.locationNotice) {
+      copyLocBtn.addEventListener("click", () => {
+        const text = `${config.program.locationNotice.venueName}, ${config.program.locationNotice.addressLine}`;
+        copyToClipboard(text, "Copied 2026 shopping & pickup address!");
+      });
+    }
+
+    // Copy Active Gift List from On-Page Studio
+    const copyGiftBtn = document.getElementById("copy-gift-list-btn");
+    if (copyGiftBtn) {
+      copyGiftBtn.addEventListener("click", () => {
+        const studio = document.querySelector('[data-gift-guide="studio"]');
+        const activeTab = studio ? studio.querySelector('[role="tab"][aria-selected="true"]') : null;
+        const groupId = activeTab ? activeTab.dataset.groupId : null;
+        const group = (config.giftGuide || []).find((g) => g.id === groupId) || config.giftGuide[0];
+        if (!group) return;
+
+        const lines = [
+          `Hope's Christmas Shop — Gift Ideas (${group.label})`,
+          `All gifts should be new and unwrapped.`,
+          "",
+          ...group.items.map((item) => `• ${item.title} (${item.category})`),
+        ];
+        copyToClipboard(lines.join("\n"), `Copied ${group.label} shopping list!`);
       });
     }
 
@@ -1074,12 +1140,12 @@
       });
     }
 
-    // Volunteer / Partner segmented switcher
+    // Volunteer / Partner mode switch
     document.querySelectorAll("[data-mode-choice]").forEach((btn) => {
       btn.addEventListener("click", () => setVolunteerMode(btn.dataset.modeChoice));
     });
 
-    // FORM 1: 2027 Application Reminder Signup
+    // FORM 1: 2027 Reminder
     const reminderForm = document.getElementById("reminder-form");
     if (reminderForm) {
       reminderForm.addEventListener("submit", async (e) => {
@@ -1111,16 +1177,14 @@
         }
 
         errorEl.hidden = true;
-        const payload = {
+        await postOptionalEndpoint(config.links.reminderFormEndpoint, {
           type: "2027_reminder",
           name,
           email,
           phone,
           childrenCount,
           submittedAt: new Date().toISOString(),
-        };
-
-        await postOptionalEndpoint(config.links.reminderFormEndpoint, payload);
+        });
 
         const contactSummary = [email, phone].filter(Boolean).join(" and ");
         const modal = document.getElementById("reminder-modal");
@@ -1134,7 +1198,7 @@
       });
     }
 
-    // FORM 2: Eligibility Question Form
+    // FORM 2: Eligibility Question
     const eligForm = document.getElementById("eligibility-form");
     if (eligForm) {
       eligForm.addEventListener("submit", async (e) => {
@@ -1171,7 +1235,7 @@
       });
     }
 
-    // FORM 3: Volunteer / Partner Interest Form
+    // FORM 3: Volunteer / Partner
     const volunteerForm = document.getElementById("volunteer-form");
     if (volunteerForm) {
       volunteerForm.addEventListener("submit", async (e) => {
@@ -1232,8 +1296,9 @@
     }
   }
 
-  // Initialize everything once DOM is ready
+  // Initialize
   hydrateFromConfig();
+  setupJourneyExplorer();
   setupScrollBehaviors();
   setupMobileMenu();
   setupInteractions();
