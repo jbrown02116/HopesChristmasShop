@@ -134,11 +134,12 @@ window.HCS_CONFIG = {
      */
     donateUrl: "",
     /**
-     * Paste your deployed Google Apps Script Web App URL here (ends in /exec)
-     * from google-apps-script/Code.gs. One single URL automatically routes all
-     * 3 forms to their own Google Sheet and generates a branded PDF in Drive!
+     * Deployed Google Apps Script Web App URL (ends in /exec) from
+     * google-apps-script/Code.gs. Routes all 3 forms to their dedicated Google
+     * Sheet and generates a branded PDF receipt in Google Drive automatically.
      */
-    googleAppsScriptUrl: "",
+    googleAppsScriptUrl:
+      "https://script.google.com/macros/s/AKfycbxAHpNlluzz-lzyznhlpRXYAhKmN_CqUX-DauGNdrMfMAtQvQGa8F6rFPiCLgmhh7Y2Sg/exec",
     /**
      * Optional per-form endpoint overrides (falls back to googleAppsScriptUrl).
      */
